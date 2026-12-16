@@ -2657,10 +2657,18 @@ html body.high-contrast nav {
 body.high-contrast .subnav {
   position: sticky !important;
   top: 56px !important;
-  z-index: 99998 !important;
+  z-index: 7999 !important;
   background: #000000 !important;
   background-color: #000000 !important;
   border-bottom: 2px solid #ffffff !important;
+}
+/* Fond opaque du fil d'Ariane : sélecteur par ID obligatoire. La règle
+   body.high-contrast *:not(kbd):not(.a11y-toggle-thumb):not(.a11y-theme-swatch)
+   pèse 0-3-2 et rendait .subnav transparent (0-2-1) : le contenu défilait
+   derrière. z-index 7999 : au-dessus du contenu, sous le voile (8000) et
+   le panneau d'accessibilité (8001), comme dans les thèmes sombre et clair. */
+body.high-contrast #subnav {
+  background-color: #000000 !important;
 }
 /* Textes en gras plus visibles */
 body.high-contrast strong, body.high-contrast b,
