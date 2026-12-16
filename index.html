@@ -2599,15 +2599,593 @@ body.theme-light.high-contrast .opt.selected-opt {
 body.theme-light.high-contrast *:focus-visible {
   outline: 4px solid #0000ff !important;
 }
-
-/* Liste raccourcis dans le panel */
-.a11y-shortcuts-list {
-  font-size: 11px;
-  line-height: 1.9;
-  color: var(--txt2);
-  padding: 4px 0;
+/* ══════════════════════════════════════════════════════════════════════
+   Contraste élevé · mode noir/blanc pur pour lisibilité maximale
+   ══════════════════════════════════════════════════════════════════════ */
+body.high-contrast {
+  background: #000000 !important;
+  color: #ffffff !important;
 }
-.a11y-shortcuts-list div { display: flex; align-items: center; gap: 6px; }
+body.high-contrast *:not(kbd):not(.a11y-toggle-thumb):not(.a11y-theme-swatch) {
+  background: transparent !important;
+  color: #ffffff !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  border-color: #ffffff !important;
+}
+/* Conteneurs qui ont besoin d'un fond opaque */
+body.high-contrast nav, body.high-contrast .subnav,
+body.high-contrast .sidebar, body.high-contrast #a11y-panel,
+body.high-contrast .a11y-section, body.high-contrast .module-card,
+body.high-contrast .domain-card, body.high-contrast .cert-card,
+body.high-contrast .lesson-card, body.high-contrast .ccna-q-card,
+body.high-contrast .concept-box, body.high-contrast .tip,
+body.high-contrast .opt, body.high-contrast .ccna-opt,
+body.high-contrast button, body.high-contrast input,
+body.high-contrast textarea, body.high-contrast select,
+body.high-contrast .cable-chip, body.high-contrast .cta,
+body.high-contrast .btn-primary, body.high-contrast .btn-outline,
+body.high-contrast .mt-badge, body.high-contrast .badge-learn,
+body.high-contrast .home-pill, body.high-contrast .mod-tag,
+body.high-contrast #shortcuts-panel {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  border-radius: 4px !important;
+}
+
+/* FIX NAV EN HAUTE CONTRASTE : renforcement final (placé après toutes les autres règles)
+   pour éviter que le contenu passe en transparence derrière la barre de nav */
+body.high-contrast nav,
+body.high-contrast > nav,
+html body.high-contrast nav {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 99999 !important;
+  background: #000000 !important;
+  background-color: #000000 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 2px solid #ffff00 !important;
+  box-shadow: 0 2px 0 #000000, 0 4px 12px rgba(0,0,0,.9) !important;
+  isolation: isolate !important;
+}
+body.high-contrast .subnav {
+  position: sticky !important;
+  top: 56px !important;
+  z-index: 99998 !important;
+  background: #000000 !important;
+  background-color: #000000 !important;
+  border-bottom: 2px solid #ffffff !important;
+}
+/* Textes en gras plus visibles */
+body.high-contrast strong, body.high-contrast b,
+body.high-contrast h1, body.high-contrast h2, body.high-contrast h3,
+body.high-contrast h4, body.high-contrast h5 {
+  color: #ffff00 !important;
+  font-weight: 900 !important;
+}
+/* Liens */
+body.high-contrast a, body.high-contrast a * {
+  color: #00ffff !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+/* Focus WCAG AAA */
+body.high-contrast *:focus-visible {
+  outline: 4px solid #ffff00 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 8px rgba(255,255,0,.30) !important;
+}
+/* Hover interactions : inversion */
+body.high-contrast button:hover, body.high-contrast [onclick]:hover,
+body.high-contrast .opt:hover, body.high-contrast .ccna-opt:hover,
+body.high-contrast .module-card:hover, body.high-contrast .domain-card:hover,
+body.high-contrast a:hover {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+body.high-contrast button:hover *, body.high-contrast .opt:hover *,
+body.high-contrast .module-card:hover *, body.high-contrast .domain-card:hover *,
+body.high-contrast a:hover * {
+  color: #000000 !important;
+}
+/* Options quiz sélectionnées / correctes / fausses */
+body.high-contrast .opt.selected-opt, body.high-contrast .ccna-opt.selected-opt {
+  background: #ffff00 !important;
+  color: #000000 !important;
+  border: 3px solid #ffffff !important;
+}
+body.high-contrast .opt.correct {
+  background: #00ff00 !important;
+  color: #000000 !important;
+  border: 3px solid #ffffff !important;
+}
+body.high-contrast .opt.wrong {
+  background: #ff0000 !important;
+  color: #ffffff !important;
+  border: 3px solid #ffffff !important;
+}
+/* Boutons Toggle : blancs pleins */
+body.high-contrast .a11y-toggle-track {
+  background: #333333 !important;
+  border: 2px solid #ffffff !important;
+}
+body.high-contrast .a11y-toggle[aria-checked="true"] .a11y-toggle-track {
+  background: #ffff00 !important;
+}
+body.high-contrast .a11y-toggle-thumb {
+  background: #ffffff !important;
+}
+body.high-contrast .a11y-toggle[aria-checked="true"] .a11y-toggle-thumb {
+  background: #000000 !important;
+}
+/* Codes / kbd */
+body.high-contrast kbd, body.high-contrast code {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+}
+
+
+/* Rééquilibrer le grid des sections */
+/* ══════════════════════════════════════════════════════════════════════
+   CONTRASTE ÉLEVÉ · REFONTE : lisibilité maximale, esthétique propre
+   ══════════════════════════════════════════════════════════════════════ */
+body.high-contrast {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+body.high-contrast * {
+  color: #ffffff !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+/* Fond neutre transparent partout par défaut */
+body.high-contrast div, body.high-contrast section, body.high-contrast article,
+body.high-contrast main, body.high-contrast header, body.high-contrast aside,
+body.high-contrast .home-wrap, body.high-contrast .screen,
+body.high-contrast .a11y-section, body.high-contrast .home-title,
+body.high-contrast .lesson-nav, body.high-contrast .module-layout {
+  background: transparent !important;
+  border: none !important;
+}
+/* Barre de navigation + sidebar : bordure fine 1px */
+body.high-contrast nav, body.high-contrast .subnav,
+body.high-contrast .sidebar {
+  background: #000000 !important;
+  border-color: #ffffff !important;
+  border-style: solid !important;
+  border-width: 0 0 1px 0 !important;
+}
+body.high-contrast .sidebar { border-width: 0 1px 0 0 !important; }
+/* Cartes interactives : bordure fine 1px, arrondi propre */
+body.high-contrast .module-card, body.high-contrast .domain-card,
+body.high-contrast .cert-card, body.high-contrast .lesson-card,
+body.high-contrast .ccna-q-card, body.high-contrast .concept-box,
+body.high-contrast .tip, body.high-contrast .cable-chip,
+body.high-contrast .opt, body.high-contrast .ccna-opt {
+  background: #000000 !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 6px !important;
+}
+/* Panel accessibilité : bordure globale, PAS entre les sections */
+body.high-contrast #a11y-panel {
+  background: #000000 !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 10px !important;
+}
+body.high-contrast #a11y-panel .a11y-section {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255,255,255,.20) !important;
+}
+body.high-contrast #a11y-panel .a11y-section:last-child {
+  border-bottom: none !important;
+}
+body.high-contrast #a11y-panel-sections .a11y-section:nth-child(odd) {
+  border-right: 1px solid rgba(255,255,255,.20) !important;
+}
+body.high-contrast #a11y-panel .a11y-panel-head {
+  background: #000000 !important;
+  border-bottom: 1px solid #ffffff !important;
+}
+/* Boutons : bordure fine sans "gros trait" */
+/* Boutons interactifs UNIQUEMENT (pas nav/logo/toggles a11y) · bordure fine, arrondi */
+body.high-contrast .cta,
+body.high-contrast .btn-primary,
+body.high-contrast .btn-outline,
+body.high-contrast .btn-login,
+body.high-contrast .btn-validate,
+body.high-contrast input:not([type="checkbox"]):not([type="radio"]),
+body.high-contrast textarea,
+body.high-contrast select {
+  background: #000000 !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 8px !important;
+  color: #ffffff !important;
+}
+/* Titres visibles en jaune */
+body.high-contrast h1, body.high-contrast h2, body.high-contrast h3,
+body.high-contrast h4, body.high-contrast .home-title,
+body.high-contrast .hero h1 {
+  color: #ffff00 !important;
+  font-weight: 700 !important;
+}
+body.high-contrast strong, body.high-contrast b {
+  color: #ffff00 !important;
+}
+/* Liens */
+body.high-contrast a, body.high-contrast a * {
+  color: #00ffff !important;
+  text-decoration: underline !important;
+}
+body.high-contrast .a11y-theme-cycle {
+  background: #000000 !important;
+  border: 1px solid #ffffff !important;
+  color: #ffff00 !important;
+}
+/* Focus WCAG AAA */
+body.high-contrast *:focus-visible {
+  outline: 3px solid #ffff00 !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+/* Hover : inversion */
+body.high-contrast button:hover, body.high-contrast [onclick]:hover,
+body.high-contrast .module-card:hover, body.high-contrast .domain-card:hover,
+body.high-contrast .opt:hover, body.high-contrast .ccna-opt:hover,
+body.high-contrast a:hover {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+body.high-contrast button:hover *, body.high-contrast .module-card:hover *,
+body.high-contrast .domain-card:hover *, body.high-contrast .opt:hover *,
+body.high-contrast a:hover * {
+  color: #000000 !important;
+}
+/* États quiz */
+body.high-contrast .opt.selected-opt {
+  background: #ffff00 !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+body.high-contrast .opt.selected-opt * { color: #000000 !important; }
+body.high-contrast .opt.correct { background: #00ff00 !important; color: #000000 !important; }
+body.high-contrast .opt.correct * { color: #000000 !important; }
+body.high-contrast .opt.wrong { background: #ff0000 !important; color: #ffffff !important; }
+/* Toggles bien visibles */
+body.high-contrast .a11y-toggle-track {
+  background: #333333 !important;
+  border: 1px solid #ffffff !important;
+}
+body.high-contrast .a11y-toggle[aria-checked="true"] .a11y-toggle-track {
+  background: #ffff00 !important;
+  border-color: #ffff00 !important;
+}
+body.high-contrast .a11y-toggle-thumb {
+  background: #ffffff !important;
+}
+body.high-contrast .a11y-toggle[aria-checked="true"] .a11y-toggle-thumb {
+  background: #000000 !important;
+}
+/* Scrollbars en contraste élevé */
+body.high-contrast *::-webkit-scrollbar {
+  width: 12px !important;
+  height: 12px !important;
+}
+body.high-contrast *::-webkit-scrollbar-track {
+  background: #000000 !important;
+  border-left: 1px solid #ffffff !important;
+}
+body.high-contrast *::-webkit-scrollbar-thumb {
+  background: #ffffff !important;
+  border: 2px solid #000000 !important;
+  border-radius: 6px !important;
+}
+body.high-contrast *::-webkit-scrollbar-thumb:hover {
+  background: #ffff00 !important;
+}
+body.high-contrast { scrollbar-color: #ffffff #000000 !important; }
+/* kbd / code */
+body.high-contrast kbd, body.high-contrast code {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+}
+/* Barre navigation clavier */
+body.high-contrast #shortcuts-panel {
+  background: #000000 !important;
+  border: 1px solid #ffffff !important;
+}
+body.high-contrast #shortcuts-panel .sc-title { color: #ffff00 !important; }
+body.high-contrast #shortcuts-panel .sc-label { color: #ffffff !important; }
+body.high-contrast #shortcuts-panel kbd {
+  background: #ffffff !important; color: #000000 !important;
+}
+
+
+/* ── Fix contours blancs en contraste élevé sur les boutons toggle ── */
+body.high-contrast .a11y-toggle {
+  background: transparent !important;
+  border: none !important;
+}
+body.high-contrast .a11y-toggle-track {
+  background: #333333 !important;
+  border: none !important;
+  outline: 1px solid #ffffff !important;
+  outline-offset: -1px !important;
+}
+body.high-contrast .a11y-toggle[aria-checked="true"] .a11y-toggle-track {
+  background: #ffff00 !important;
+  outline: 1px solid #ffff00 !important;
+}
+body.high-contrast .a11y-theme-cycle {
+  background: transparent !important;
+  border: 1px solid #ffff00 !important;
+  color: #ffff00 !important;
+}
+body.high-contrast .a11y-fs-cycle {
+  background: transparent !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 20px !important;
+  padding: 3px 8px !important;
+}
+
+
+/* Fix bouton typo en contraste élevé · garder forme pill */
+body.high-contrast .a11y-fs-cycle {
+  border-radius: 20px !important;
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 4px !important;
+}
+body.high-contrast .a11y-fs-cycle .fs-marker {
+  color: #999999 !important;
+  opacity: 0.5 !important;
+}
+body.high-contrast .a11y-fs-cycle .fs-marker.active {
+  color: #ffff00 !important;
+  opacity: 1 !important;
+  transform: scale(1.15) !important;
+}
+
+
+/* ── Scrollbar en mode contraste élevé (tous les containers) ── */
+body.high-contrast::-webkit-scrollbar,
+body.high-contrast *::-webkit-scrollbar {
+  width: 12px !important;
+  height: 12px !important;
+  background: #000000 !important;
+}
+body.high-contrast::-webkit-scrollbar-track,
+body.high-contrast *::-webkit-scrollbar-track {
+  background: #000000 !important;
+  border-left: 1px solid #ffffff !important;
+}
+body.high-contrast::-webkit-scrollbar-thumb,
+body.high-contrast *::-webkit-scrollbar-thumb {
+  background: #ffffff !important;
+  border: 2px solid #000000 !important;
+  border-radius: 6px !important;
+}
+body.high-contrast::-webkit-scrollbar-thumb:hover,
+body.high-contrast *::-webkit-scrollbar-thumb:hover {
+  background: #ffff00 !important;
+}
+body.high-contrast::-webkit-scrollbar-corner,
+body.high-contrast *::-webkit-scrollbar-corner {
+  background: #000000 !important;
+}
+body.high-contrast { scrollbar-color: #ffffff #000000 !important; }
+body.high-contrast * { scrollbar-color: #ffffff #000000 !important; }
+
+/* Force scrollbars du body en high-contrast (Firefox) */
+html:has(body.high-contrast) {
+  scrollbar-color: #ffffff #000000 !important;
+}
+
+
+/* ── En contraste élevé : PAS de bordure sur logo/nav-btn/subnav-btn ── */
+body.high-contrast .nav-logo-mark,
+body.high-contrast .nav-logo,
+body.high-contrast .nav-btn,
+body.high-contrast .subnav-btn,
+body.high-contrast .subnav-item,
+body.high-contrast .nav-datetime {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+/* logo : image detouree, plus de fond ni de cadre */
+/* Les vrais boutons de la nav (Accessibilité, Connexion) gardent leur forme pill */
+body.high-contrast .nav-a11y-btn,
+body.high-contrast .nav-login-btn,
+body.high-contrast [class*="btn"][class*="login"],
+body.high-contrast [class*="btn"][class*="access"] {
+  background: #000000 !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 999px !important;
+}
+
+/* ── Contraste élevé : boutons de nav (Domaines/Outils/Progression) SANS cadre ── */
+body.high-contrast .nav-subjects-btn,
+body.high-contrast .nav-tools-btn,
+body.high-contrast .nav-link,
+body.high-contrast .nav-logo,
+body.high-contrast .nav-datetime,
+body.high-contrast .subnav-item,
+body.high-contrast .subnav-btn,
+body.high-contrast .subnav-crumb {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #ffffff !important;
+  padding: initial !important;
+}
+body.high-contrast .nav-subjects-btn:hover,
+body.high-contrast .nav-tools-btn:hover,
+body.high-contrast .nav-link:hover {
+  color: #ffff00 !important;
+  background: transparent !important;
+  text-decoration: underline !important;
+}
+/* Logo Seed Formation : garde son carré orange terre distinctif */
+/* logo : image detouree, plus de fond ni de cadre */
+
+/* ── Boutons pill (Accessibilité, Connexion) : forme pill préservée ── */
+body.high-contrast #btn-a11y,
+body.high-contrast .btn-login {
+  background: #000000 !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  padding: 8px 18px !important;
+}
+body.high-contrast #btn-a11y:hover,
+body.high-contrast .btn-login:hover {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   RÈGLE GLOBALE : en contraste élevé, préserver les coins arrondis
+   ══════════════════════════════════════════════════════════════════════ */
+body.high-contrast .btn-nav {
+  border-radius: 8px !important;
+  border: 1px solid #ffffff !important;
+  background: #000000 !important;
+  color: #ffffff !important;
+  padding: 8px 18px !important;
+}
+body.high-contrast .btn-nav:hover:not(:disabled) {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+body.high-contrast .btn-nav:disabled,
+body.high-contrast .btn-nav.locked {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+/* Badges (COMPRENDRE, QUIZ, MATCH, etc.) : pill préservée */
+body.high-contrast .badge-learn,
+body.high-contrast .badge-quiz,
+body.high-contrast .badge-match,
+body.high-contrast .home-pill,
+body.high-contrast .landing-pill,
+body.high-contrast .pill,
+body.high-contrast .mod-tag,
+body.high-contrast .mt-badge,
+body.high-contrast .tag-chip,
+body.high-contrast .match-chip,
+body.high-contrast .cable-chip {
+  background: #000000 !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  padding: 4px 12px !important;
+}
+/* Boutons de la barre de raccourcis (kbd) : rectangulaires arrondis */
+body.high-contrast #shortcuts-panel kbd,
+body.high-contrast kbd {
+  border-radius: 4px !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+/* Force radius sur tous les éléments interactifs qui pourraient être manqués */
+body.high-contrast button,
+body.high-contrast [role="button"],
+body.high-contrast input[type="button"],
+body.high-contrast input[type="submit"],
+body.high-contrast input[type="reset"] {
+  border-radius: 8px;
+}
+/* Éléments qui doivent rester en pill (override global) */
+body.high-contrast .a11y-toggle,
+body.high-contrast .a11y-theme-cycle,
+body.high-contrast .a11y-fs-cycle,
+body.high-contrast #btn-a11y,
+body.high-contrast .btn-login {
+  border-radius: 999px !important;
+}
+
+/* ══════════════════════════════════════════════════
+   CONTRASTE ELEVE · MENUS DEROULANTS DE LA NAV
+
+   Pourquoi des selecteurs par ID : la regle globale
+     body.high-contrast *:not(kbd):not(.a11y-toggle-thumb):not(.a11y-theme-swatch)
+   pese 0-3-2 en specificite (chaque :not compte son argument).
+   Une regle en body.high-contrast .tools-dropdown ne pese que 0-2-1
+   et perd donc l'arbitrage, meme avec !important et meme placee plus
+   loin dans la feuille. Les selecteurs par ID (1-1-1) passent devant.
+
+   Cela n'etait visible que sur les menus deroulants : ailleurs un
+   conteneur transparent se confond avec le fond noir de la page,
+   alors qu'ici du contenu defile derriere.
+
+   Second defaut traite : les items portent un onclick, donc la regle
+   body.high-contrast [onclick] leur dessinait une boite de 2px.
+══════════════════════════════════════════════════ */
+body.high-contrast #tools-dropdown,
+body.high-contrast #resources-dropdown,
+body.high-contrast #subjects-dropdown {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  border: 2px solid #ffffff !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 3px #000000 !important;
+  padding: 6px !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  isolation: isolate !important;
+  z-index: 100000 !important;
+}
+body.high-contrast #tools-dropdown .tools-item,
+body.high-contrast #resources-dropdown .tools-item,
+body.high-contrast #subjects-dropdown .subjects-item,
+body.high-contrast #subjects-dropdown .subjects-group-label {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 8px 10px !important;
+  color: #ffffff !important;
+}
+/* Filet de separation a la place des boites individuelles */
+body.high-contrast #tools-dropdown .tools-item + .tools-item,
+body.high-contrast #resources-dropdown .tools-item + .tools-item,
+body.high-contrast #subjects-dropdown .subjects-item + .subjects-item {
+  border-top: 1px solid #ffffff !important;
+}
+body.high-contrast #tools-dropdown .tools-item:hover,
+body.high-contrast #resources-dropdown .tools-item:hover,
+body.high-contrast #subjects-dropdown .subjects-item:not(.locked):hover {
+  background: #ffff00 !important;
+  background-color: #ffff00 !important;
+  color: #000000 !important;
+}
+body.high-contrast #tools-dropdown .tools-item:hover *,
+body.high-contrast #resources-dropdown .tools-item:hover *,
+body.high-contrast #subjects-dropdown .subjects-item:not(.locked):hover * {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #000000 !important;
+}
+body.high-contrast #subjects-dropdown .subjects-group-label { color: #ffff00 !important; }
+body.high-contrast #subjects-dropdown .subjects-item.locked { opacity: .55 !important; }
+body.high-contrast #subjects-dropdown .subjects-item.locked:hover {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
 
 /* ══════════════════════════════════════════════════════════════════════
    Popup d'aide des raccourcis
@@ -2779,141 +3357,16 @@ body.theme-light #shortcuts-panel .sc-sep {
 #shortcuts-panel .sc-sep { height: 18px !important; align-self: center; }
 
 
-/* ══════════════════════════════════════════════════════════════════════
-   Contraste élevé · mode noir/blanc pur pour lisibilité maximale
-   ══════════════════════════════════════════════════════════════════════ */
-body.high-contrast {
-  background: #000000 !important;
-  color: #ffffff !important;
-}
-body.high-contrast *:not(kbd):not(.a11y-toggle-thumb):not(.a11y-theme-swatch) {
-  background: transparent !important;
-  color: #ffffff !important;
-  text-shadow: none !important;
-  box-shadow: none !important;
-  filter: none !important;
-  border-color: #ffffff !important;
-}
-/* Conteneurs qui ont besoin d'un fond opaque */
-body.high-contrast nav, body.high-contrast .subnav,
-body.high-contrast .sidebar, body.high-contrast #a11y-panel,
-body.high-contrast .a11y-section, body.high-contrast .module-card,
-body.high-contrast .domain-card, body.high-contrast .cert-card,
-body.high-contrast .lesson-card, body.high-contrast .ccna-q-card,
-body.high-contrast .concept-box, body.high-contrast .tip,
-body.high-contrast .opt, body.high-contrast .ccna-opt,
-body.high-contrast button, body.high-contrast input,
-body.high-contrast textarea, body.high-contrast select,
-body.high-contrast .cable-chip, body.high-contrast .cta,
-body.high-contrast .btn-primary, body.high-contrast .btn-outline,
-body.high-contrast .mt-badge, body.high-contrast .badge-learn,
-body.high-contrast .home-pill, body.high-contrast .mod-tag,
-body.high-contrast #shortcuts-panel {
-  background: #000000 !important;
-  color: #ffffff !important;
-  border: 2px solid #ffffff !important;
-  border-radius: 4px !important;
-}
 
-/* FIX NAV EN HAUTE CONTRASTE : renforcement final (placé après toutes les autres règles)
-   pour éviter que le contenu passe en transparence derrière la barre de nav */
-body.high-contrast nav,
-body.high-contrast > nav,
-html body.high-contrast nav {
-  position: sticky !important;
-  top: 0 !important;
-  z-index: 99999 !important;
-  background: #000000 !important;
-  background-color: #000000 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  opacity: 1 !important;
-  border-radius: 0 !important;
-  border: none !important;
-  border-bottom: 2px solid #ffff00 !important;
-  box-shadow: 0 2px 0 #000000, 0 4px 12px rgba(0,0,0,.9) !important;
-  isolation: isolate !important;
+/* Liste raccourcis dans le panel */
+.a11y-shortcuts-list {
+  font-size: 11px;
+  line-height: 1.9;
+  color: var(--txt2);
+  padding: 4px 0;
 }
-body.high-contrast .subnav {
-  position: sticky !important;
-  top: 56px !important;
-  z-index: 99998 !important;
-  background: #000000 !important;
-  background-color: #000000 !important;
-  border-bottom: 2px solid #ffffff !important;
-}
-/* Textes en gras plus visibles */
-body.high-contrast strong, body.high-contrast b,
-body.high-contrast h1, body.high-contrast h2, body.high-contrast h3,
-body.high-contrast h4, body.high-contrast h5 {
-  color: #ffff00 !important;
-  font-weight: 900 !important;
-}
-/* Liens */
-body.high-contrast a, body.high-contrast a * {
-  color: #00ffff !important;
-  text-decoration: underline !important;
-  text-underline-offset: 3px !important;
-}
-/* Focus WCAG AAA */
-body.high-contrast *:focus-visible {
-  outline: 4px solid #ffff00 !important;
-  outline-offset: 3px !important;
-  box-shadow: 0 0 0 8px rgba(255,255,0,.30) !important;
-}
-/* Hover interactions : inversion */
-body.high-contrast button:hover, body.high-contrast [onclick]:hover,
-body.high-contrast .opt:hover, body.high-contrast .ccna-opt:hover,
-body.high-contrast .module-card:hover, body.high-contrast .domain-card:hover,
-body.high-contrast a:hover {
-  background: #ffffff !important;
-  color: #000000 !important;
-  border-color: #ffffff !important;
-}
-body.high-contrast button:hover *, body.high-contrast .opt:hover *,
-body.high-contrast .module-card:hover *, body.high-contrast .domain-card:hover *,
-body.high-contrast a:hover * {
-  color: #000000 !important;
-}
-/* Options quiz sélectionnées / correctes / fausses */
-body.high-contrast .opt.selected-opt, body.high-contrast .ccna-opt.selected-opt {
-  background: #ffff00 !important;
-  color: #000000 !important;
-  border: 3px solid #ffffff !important;
-}
-body.high-contrast .opt.correct {
-  background: #00ff00 !important;
-  color: #000000 !important;
-  border: 3px solid #ffffff !important;
-}
-body.high-contrast .opt.wrong {
-  background: #ff0000 !important;
-  color: #ffffff !important;
-  border: 3px solid #ffffff !important;
-}
-/* Boutons Toggle : blancs pleins */
-body.high-contrast .a11y-toggle-track {
-  background: #333333 !important;
-  border: 2px solid #ffffff !important;
-}
-body.high-contrast .a11y-toggle[aria-checked="true"] .a11y-toggle-track {
-  background: #ffff00 !important;
-}
-body.high-contrast .a11y-toggle-thumb {
-  background: #ffffff !important;
-}
-body.high-contrast .a11y-toggle[aria-checked="true"] .a11y-toggle-thumb {
-  background: #000000 !important;
-}
-/* Codes / kbd */
-body.high-contrast kbd, body.high-contrast code {
-  background: #ffffff !important;
-  color: #000000 !important;
-  border: 1px solid #ffffff !important;
-}
+.a11y-shortcuts-list div { display: flex; align-items: center; gap: 6px; }
 
-
-/* Rééquilibrer le grid des sections */
 /* ── Bouton cycle thème (3 états) ── */
 .a11y-theme-cycle {
   display: inline-flex;
@@ -2942,189 +3395,12 @@ body.theme-light .a11y-theme-cycle:hover {
   border-color: #9a3412;
 }
 
-/* ══════════════════════════════════════════════════════════════════════
-   CONTRASTE ÉLEVÉ · REFONTE : lisibilité maximale, esthétique propre
-   ══════════════════════════════════════════════════════════════════════ */
-body.high-contrast {
-  background: #000000 !important;
-  color: #ffffff !important;
-}
-body.high-contrast * {
-  color: #ffffff !important;
-  text-shadow: none !important;
-  box-shadow: none !important;
-  filter: none !important;
-}
-/* Fond neutre transparent partout par défaut */
-body.high-contrast div, body.high-contrast section, body.high-contrast article,
-body.high-contrast main, body.high-contrast header, body.high-contrast aside,
-body.high-contrast .home-wrap, body.high-contrast .screen,
-body.high-contrast .a11y-section, body.high-contrast .home-title,
-body.high-contrast .lesson-nav, body.high-contrast .module-layout {
-  background: transparent !important;
-  border: none !important;
-}
-/* Barre de navigation + sidebar : bordure fine 1px */
-body.high-contrast nav, body.high-contrast .subnav,
-body.high-contrast .sidebar {
-  background: #000000 !important;
-  border-color: #ffffff !important;
-  border-style: solid !important;
-  border-width: 0 0 1px 0 !important;
-}
-body.high-contrast .sidebar { border-width: 0 1px 0 0 !important; }
-/* Cartes interactives : bordure fine 1px, arrondi propre */
-body.high-contrast .module-card, body.high-contrast .domain-card,
-body.high-contrast .cert-card, body.high-contrast .lesson-card,
-body.high-contrast .ccna-q-card, body.high-contrast .concept-box,
-body.high-contrast .tip, body.high-contrast .cable-chip,
-body.high-contrast .opt, body.high-contrast .ccna-opt {
-  background: #000000 !important;
-  border: 1px solid #ffffff !important;
-  border-radius: 6px !important;
-}
-/* Panel accessibilité : bordure globale, PAS entre les sections */
-body.high-contrast #a11y-panel {
-  background: #000000 !important;
-  border: 1px solid #ffffff !important;
-  border-radius: 10px !important;
-}
-body.high-contrast #a11y-panel .a11y-section {
-  background: transparent !important;
-  border: none !important;
-  border-bottom: 1px solid rgba(255,255,255,.20) !important;
-}
-body.high-contrast #a11y-panel .a11y-section:last-child {
-  border-bottom: none !important;
-}
-body.high-contrast #a11y-panel-sections .a11y-section:nth-child(odd) {
-  border-right: 1px solid rgba(255,255,255,.20) !important;
-}
-body.high-contrast #a11y-panel .a11y-panel-head {
-  background: #000000 !important;
-  border-bottom: 1px solid #ffffff !important;
-}
 /* Picto accessibilité : forcer l'orange dans TOUS les thèmes (dark, light, high-contrast, dys*) */
 .a11y-btn .a11y-ico path,
 body.theme-light .a11y-btn .a11y-ico path,
 body.high-contrast .a11y-btn .a11y-ico path {
   fill: #ffab40 !important;
 }
-/* Boutons : bordure fine sans "gros trait" */
-/* Boutons interactifs UNIQUEMENT (pas nav/logo/toggles a11y) · bordure fine, arrondi */
-body.high-contrast .cta,
-body.high-contrast .btn-primary,
-body.high-contrast .btn-outline,
-body.high-contrast .btn-login,
-body.high-contrast .btn-validate,
-body.high-contrast input:not([type="checkbox"]):not([type="radio"]),
-body.high-contrast textarea,
-body.high-contrast select {
-  background: #000000 !important;
-  border: 1px solid #ffffff !important;
-  border-radius: 8px !important;
-  color: #ffffff !important;
-}
-/* Titres visibles en jaune */
-body.high-contrast h1, body.high-contrast h2, body.high-contrast h3,
-body.high-contrast h4, body.high-contrast .home-title,
-body.high-contrast .hero h1 {
-  color: #ffff00 !important;
-  font-weight: 700 !important;
-}
-body.high-contrast strong, body.high-contrast b {
-  color: #ffff00 !important;
-}
-/* Liens */
-body.high-contrast a, body.high-contrast a * {
-  color: #00ffff !important;
-  text-decoration: underline !important;
-}
-body.high-contrast .a11y-theme-cycle {
-  background: #000000 !important;
-  border: 1px solid #ffffff !important;
-  color: #ffff00 !important;
-}
-/* Focus WCAG AAA */
-body.high-contrast *:focus-visible {
-  outline: 3px solid #ffff00 !important;
-  outline-offset: 2px !important;
-  box-shadow: none !important;
-}
-/* Hover : inversion */
-body.high-contrast button:hover, body.high-contrast [onclick]:hover,
-body.high-contrast .module-card:hover, body.high-contrast .domain-card:hover,
-body.high-contrast .opt:hover, body.high-contrast .ccna-opt:hover,
-body.high-contrast a:hover {
-  background: #ffffff !important;
-  color: #000000 !important;
-}
-body.high-contrast button:hover *, body.high-contrast .module-card:hover *,
-body.high-contrast .domain-card:hover *, body.high-contrast .opt:hover *,
-body.high-contrast a:hover * {
-  color: #000000 !important;
-}
-/* États quiz */
-body.high-contrast .opt.selected-opt {
-  background: #ffff00 !important;
-  color: #000000 !important;
-  border: 2px solid #ffffff !important;
-}
-body.high-contrast .opt.selected-opt * { color: #000000 !important; }
-body.high-contrast .opt.correct { background: #00ff00 !important; color: #000000 !important; }
-body.high-contrast .opt.correct * { color: #000000 !important; }
-body.high-contrast .opt.wrong { background: #ff0000 !important; color: #ffffff !important; }
-/* Toggles bien visibles */
-body.high-contrast .a11y-toggle-track {
-  background: #333333 !important;
-  border: 1px solid #ffffff !important;
-}
-body.high-contrast .a11y-toggle[aria-checked="true"] .a11y-toggle-track {
-  background: #ffff00 !important;
-  border-color: #ffff00 !important;
-}
-body.high-contrast .a11y-toggle-thumb {
-  background: #ffffff !important;
-}
-body.high-contrast .a11y-toggle[aria-checked="true"] .a11y-toggle-thumb {
-  background: #000000 !important;
-}
-/* Scrollbars en contraste élevé */
-body.high-contrast *::-webkit-scrollbar {
-  width: 12px !important;
-  height: 12px !important;
-}
-body.high-contrast *::-webkit-scrollbar-track {
-  background: #000000 !important;
-  border-left: 1px solid #ffffff !important;
-}
-body.high-contrast *::-webkit-scrollbar-thumb {
-  background: #ffffff !important;
-  border: 2px solid #000000 !important;
-  border-radius: 6px !important;
-}
-body.high-contrast *::-webkit-scrollbar-thumb:hover {
-  background: #ffff00 !important;
-}
-body.high-contrast { scrollbar-color: #ffffff #000000 !important; }
-/* kbd / code */
-body.high-contrast kbd, body.high-contrast code {
-  background: #ffffff !important;
-  color: #000000 !important;
-  border: 1px solid #ffffff !important;
-}
-/* Barre navigation clavier */
-body.high-contrast #shortcuts-panel {
-  background: #000000 !important;
-  border: 1px solid #ffffff !important;
-}
-body.high-contrast #shortcuts-panel .sc-title { color: #ffff00 !important; }
-body.high-contrast #shortcuts-panel .sc-label { color: #ffffff !important; }
-body.high-contrast #shortcuts-panel kbd {
-  background: #ffffff !important; color: #000000 !important;
-}
-
-
 /* ── Liste des 3 modes d'affichage ── */
 .theme-modes-list {
   display: block;
@@ -3187,52 +3463,6 @@ body.high-contrast #a11y-panel .a11y-fs-cycle .fs-marker.active {
   color: #ffff00 !important; opacity: 1 !important; 
 }
 
-/* ── Fix contours blancs en contraste élevé sur les boutons toggle ── */
-body.high-contrast .a11y-toggle {
-  background: transparent !important;
-  border: none !important;
-}
-body.high-contrast .a11y-toggle-track {
-  background: #333333 !important;
-  border: none !important;
-  outline: 1px solid #ffffff !important;
-  outline-offset: -1px !important;
-}
-body.high-contrast .a11y-toggle[aria-checked="true"] .a11y-toggle-track {
-  background: #ffff00 !important;
-  outline: 1px solid #ffff00 !important;
-}
-body.high-contrast .a11y-theme-cycle {
-  background: transparent !important;
-  border: 1px solid #ffff00 !important;
-  color: #ffff00 !important;
-}
-body.high-contrast .a11y-fs-cycle {
-  background: transparent !important;
-  border: 1px solid #ffffff !important;
-  border-radius: 20px !important;
-  padding: 3px 8px !important;
-}
-
-
-/* Fix bouton typo en contraste élevé · garder forme pill */
-body.high-contrast .a11y-fs-cycle {
-  border-radius: 20px !important;
-  display: inline-flex !important;
-  align-items: baseline !important;
-  gap: 4px !important;
-}
-body.high-contrast .a11y-fs-cycle .fs-marker {
-  color: #999999 !important;
-  opacity: 0.5 !important;
-}
-body.high-contrast .a11y-fs-cycle .fs-marker.active {
-  color: #ffff00 !important;
-  opacity: 1 !important;
-  transform: scale(1.15) !important;
-}
-
-
 /* ── Grid strict 2 colonnes, aucune section ne dépasse ── */
 #a11y-panel-sections {
   display: grid !important;
@@ -3242,63 +3472,6 @@ body.high-contrast .a11y-fs-cycle .fs-marker.active {
 #a11y-panel-sections .a11y-section {
   grid-column: auto !important;
   min-width: 0 !important;
-}
-
-/* ── Scrollbar en mode contraste élevé (tous les containers) ── */
-body.high-contrast::-webkit-scrollbar,
-body.high-contrast *::-webkit-scrollbar {
-  width: 12px !important;
-  height: 12px !important;
-  background: #000000 !important;
-}
-body.high-contrast::-webkit-scrollbar-track,
-body.high-contrast *::-webkit-scrollbar-track {
-  background: #000000 !important;
-  border-left: 1px solid #ffffff !important;
-}
-body.high-contrast::-webkit-scrollbar-thumb,
-body.high-contrast *::-webkit-scrollbar-thumb {
-  background: #ffffff !important;
-  border: 2px solid #000000 !important;
-  border-radius: 6px !important;
-}
-body.high-contrast::-webkit-scrollbar-thumb:hover,
-body.high-contrast *::-webkit-scrollbar-thumb:hover {
-  background: #ffff00 !important;
-}
-body.high-contrast::-webkit-scrollbar-corner,
-body.high-contrast *::-webkit-scrollbar-corner {
-  background: #000000 !important;
-}
-body.high-contrast { scrollbar-color: #ffffff #000000 !important; }
-body.high-contrast * { scrollbar-color: #ffffff #000000 !important; }
-
-/* Force scrollbars du body en high-contrast (Firefox) */
-html:has(body.high-contrast) {
-  scrollbar-color: #ffffff #000000 !important;
-}
-
-
-/* ── En contraste élevé : PAS de bordure sur logo/nav-btn/subnav-btn ── */
-body.high-contrast .nav-logo-mark,
-body.high-contrast .nav-logo,
-body.high-contrast .nav-btn,
-body.high-contrast .subnav-btn,
-body.high-contrast .subnav-item,
-body.high-contrast .nav-datetime {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-}
-/* logo : image detouree, plus de fond ni de cadre */
-/* Les vrais boutons de la nav (Accessibilité, Connexion) gardent leur forme pill */
-body.high-contrast .nav-a11y-btn,
-body.high-contrast .nav-login-btn,
-body.high-contrast [class*="btn"][class*="login"],
-body.high-contrast [class*="btn"][class*="access"] {
-  background: #000000 !important;
-  border: 1px solid #ffffff !important;
-  border-radius: 999px !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -3319,109 +3492,6 @@ button, .cta, .btn-primary, .btn-outline, .btn-validate, .btn-login,
   border-radius: 10px;
 }
 
-
-/* ── Contraste élevé : boutons de nav (Domaines/Outils/Progression) SANS cadre ── */
-body.high-contrast .nav-subjects-btn,
-body.high-contrast .nav-tools-btn,
-body.high-contrast .nav-link,
-body.high-contrast .nav-logo,
-body.high-contrast .nav-datetime,
-body.high-contrast .subnav-item,
-body.high-contrast .subnav-btn,
-body.high-contrast .subnav-crumb {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  color: #ffffff !important;
-  padding: initial !important;
-}
-body.high-contrast .nav-subjects-btn:hover,
-body.high-contrast .nav-tools-btn:hover,
-body.high-contrast .nav-link:hover {
-  color: #ffff00 !important;
-  background: transparent !important;
-  text-decoration: underline !important;
-}
-/* Logo Seed Formation : garde son carré orange terre distinctif */
-/* logo : image detouree, plus de fond ni de cadre */
-
-/* ── Boutons pill (Accessibilité, Connexion) : forme pill préservée ── */
-body.high-contrast #btn-a11y,
-body.high-contrast .btn-login {
-  background: #000000 !important;
-  border: 1px solid #ffffff !important;
-  border-radius: 999px !important;
-  color: #ffffff !important;
-  padding: 8px 18px !important;
-}
-body.high-contrast #btn-a11y:hover,
-body.high-contrast .btn-login:hover {
-  background: #ffffff !important;
-  color: #000000 !important;
-}
-
-
-/* ══════════════════════════════════════════════════════════════════════
-   RÈGLE GLOBALE : en contraste élevé, préserver les coins arrondis
-   ══════════════════════════════════════════════════════════════════════ */
-body.high-contrast .btn-nav {
-  border-radius: 8px !important;
-  border: 1px solid #ffffff !important;
-  background: #000000 !important;
-  color: #ffffff !important;
-  padding: 8px 18px !important;
-}
-body.high-contrast .btn-nav:hover:not(:disabled) {
-  background: #ffffff !important;
-  color: #000000 !important;
-  border-color: #ffffff !important;
-}
-body.high-contrast .btn-nav:disabled,
-body.high-contrast .btn-nav.locked {
-  opacity: 0.4 !important;
-  cursor: not-allowed !important;
-}
-/* Badges (COMPRENDRE, QUIZ, MATCH, etc.) : pill préservée */
-body.high-contrast .badge-learn,
-body.high-contrast .badge-quiz,
-body.high-contrast .badge-match,
-body.high-contrast .home-pill,
-body.high-contrast .landing-pill,
-body.high-contrast .pill,
-body.high-contrast .mod-tag,
-body.high-contrast .mt-badge,
-body.high-contrast .tag-chip,
-body.high-contrast .match-chip,
-body.high-contrast .cable-chip {
-  background: #000000 !important;
-  border: 1px solid #ffffff !important;
-  border-radius: 999px !important;
-  color: #ffffff !important;
-  padding: 4px 12px !important;
-}
-/* Boutons de la barre de raccourcis (kbd) : rectangulaires arrondis */
-body.high-contrast #shortcuts-panel kbd,
-body.high-contrast kbd {
-  border-radius: 4px !important;
-  background: #ffffff !important;
-  color: #000000 !important;
-}
-/* Force radius sur tous les éléments interactifs qui pourraient être manqués */
-body.high-contrast button,
-body.high-contrast [role="button"],
-body.high-contrast input[type="button"],
-body.high-contrast input[type="submit"],
-body.high-contrast input[type="reset"] {
-  border-radius: 8px;
-}
-/* Éléments qui doivent rester en pill (override global) */
-body.high-contrast .a11y-toggle,
-body.high-contrast .a11y-theme-cycle,
-body.high-contrast .a11y-fs-cycle,
-body.high-contrast #btn-a11y,
-body.high-contrast .btn-login {
-  border-radius: 999px !important;
-}
 
 /* ══════════════════════════════════════════════════════════════════════
    RÈGLE GLOBALE APPLICABLE À TOUS LES MODES
@@ -11339,76 +11409,6 @@ body.high-contrast .glo-hl { background-color: #ffff00 !important; color: #000 !
 body.high-contrast .glo-body { border-top: 2px solid #fff !important; }
 body.high-contrast .glo-head { border: none !important; }
 
-
-/* ══════════════════════════════════════════════════
-   CONTRASTE ELEVE · MENUS DEROULANTS DE LA NAV
-
-   Pourquoi des selecteurs par ID : la regle globale
-     body.high-contrast *:not(kbd):not(.a11y-toggle-thumb):not(.a11y-theme-swatch)
-   pese 0-3-2 en specificite (chaque :not compte son argument).
-   Une regle en body.high-contrast .tools-dropdown ne pese que 0-2-1
-   et perd donc l'arbitrage, meme avec !important et meme placee plus
-   loin dans la feuille. Les selecteurs par ID (1-1-1) passent devant.
-
-   Cela n'etait visible que sur les menus deroulants : ailleurs un
-   conteneur transparent se confond avec le fond noir de la page,
-   alors qu'ici du contenu defile derriere.
-
-   Second defaut traite : les items portent un onclick, donc la regle
-   body.high-contrast [onclick] leur dessinait une boite de 2px.
-══════════════════════════════════════════════════ */
-body.high-contrast #tools-dropdown,
-body.high-contrast #resources-dropdown,
-body.high-contrast #subjects-dropdown {
-  background: #000000 !important;
-  background-color: #000000 !important;
-  border: 2px solid #ffffff !important;
-  border-radius: 0 !important;
-  box-shadow: 0 0 0 3px #000000 !important;
-  padding: 6px !important;
-  opacity: 1 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  isolation: isolate !important;
-  z-index: 100000 !important;
-}
-body.high-contrast #tools-dropdown .tools-item,
-body.high-contrast #resources-dropdown .tools-item,
-body.high-contrast #subjects-dropdown .subjects-item,
-body.high-contrast #subjects-dropdown .subjects-group-label {
-  background: #000000 !important;
-  background-color: #000000 !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 8px 10px !important;
-  color: #ffffff !important;
-}
-/* Filet de separation a la place des boites individuelles */
-body.high-contrast #tools-dropdown .tools-item + .tools-item,
-body.high-contrast #resources-dropdown .tools-item + .tools-item,
-body.high-contrast #subjects-dropdown .subjects-item + .subjects-item {
-  border-top: 1px solid #ffffff !important;
-}
-body.high-contrast #tools-dropdown .tools-item:hover,
-body.high-contrast #resources-dropdown .tools-item:hover,
-body.high-contrast #subjects-dropdown .subjects-item:not(.locked):hover {
-  background: #ffff00 !important;
-  background-color: #ffff00 !important;
-  color: #000000 !important;
-}
-body.high-contrast #tools-dropdown .tools-item:hover *,
-body.high-contrast #resources-dropdown .tools-item:hover *,
-body.high-contrast #subjects-dropdown .subjects-item:not(.locked):hover * {
-  background: transparent !important;
-  background-color: transparent !important;
-  color: #000000 !important;
-}
-body.high-contrast #subjects-dropdown .subjects-group-label { color: #ffff00 !important; }
-body.high-contrast #subjects-dropdown .subjects-item.locked { opacity: .55 !important; }
-body.high-contrast #subjects-dropdown .subjects-item.locked:hover {
-  background: #000000 !important;
-  color: #ffffff !important;
-}
 
 /* ══════════════════════════════════════════════════
    LOGO SEED FORMATION · une image par mode d'affichage
