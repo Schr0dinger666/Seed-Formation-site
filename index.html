@@ -40128,13 +40128,13 @@ function renderAddressingFinal(){
 // Init a11y au chargement
 // ═══════════════════════════════════════════════════════════════
 function initA11y(){
-  // Reset v9 : logo Seed Formation par mode + retour au thème sombre par défaut
+  // Reset v10 : correctifs CSS du contraste élevé (fil d'Ariane) + retour au thème sombre par défaut
   try {
-    if(!localStorage.getItem('netlearn-a11y-reset-v9')){
+    if(!localStorage.getItem('netlearn-a11y-reset-v10')){
       localStorage.setItem('netlearn-narrator', '0');
       localStorage.setItem('netlearn-shortcuts', '0');
       localStorage.setItem('netlearn-theme', 'dark');
-      localStorage.setItem('netlearn-a11y-reset-v9', '1');
+      localStorage.setItem('netlearn-a11y-reset-v10', '1');
       if(typeof loadTheme === 'function') loadTheme();
     }
   } catch(e){}
