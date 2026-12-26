@@ -11534,6 +11534,13 @@ body.theme-light #intro   { background: #f6efd9; --intro-glow: #b45309; --intro-
    transparents avec !important (voir CLAUDE.md, pièges connus). */
 body.high-contrast #intro { background: #000000 !important; --intro-glow: #ffff00; --intro-glow-a: rgba(255,255,0,.45); }
 
+/* Pas de barre de défilement tant que l'écran d'ouverture est présent :
+   elle réduirait la largeur utile et décentrerait le logo d'une demi-
+   largeur de barre. La page reste défilable (aucun overflow: hidden),
+   même si le voile n'était jamais retiré. */
+html:has(#intro) { scrollbar-width: none; }
+html:has(#intro)::-webkit-scrollbar { display: none; }
+
 #intro-inner {
   display: flex;
   flex-direction: column;
