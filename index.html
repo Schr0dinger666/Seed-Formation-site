@@ -19020,7 +19020,7 @@ function pickOpt(el,idx){
   const l = (activeModuleData || M1)[curLesson];
   l._selectedIdx = idx;
   // Retirer la sélection précédente, marquer la nouvelle
-  document.querySelectorAll('.opt').forEach(b => b.classList.remove('selected-opt'));
+  document.querySelectorAll('#screen-module .opt').forEach(b => b.classList.remove('selected-opt'));
   el.classList.add('selected-opt');
   // Afficher le bouton Valider
   document.getElementById('btn-val').classList.add('show');
@@ -19032,7 +19032,8 @@ function validateQuiz(){
   answered = true;
   const idx = l._selectedIdx;
   const ok = l._shuffled[idx].correct;
-  const opts = document.querySelectorAll('.opt');  // 1 seule traversée DOM au lieu de 3
+  // Limité à l'écran du module : d'autres écrans emploient aussi la classe .opt
+  const opts = document.querySelectorAll('#screen-module .opt');
   opts.forEach(b => { b.disabled = true; b.classList.remove('selected-opt'); });
   opts[idx].classList.add(ok ? 'correct' : 'wrong');
   if(!ok) opts.forEach((b,i) => { if(l._shuffled[i].correct) b.classList.add('correct'); });
