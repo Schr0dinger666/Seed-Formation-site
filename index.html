@@ -37122,7 +37122,7 @@ function applyTheme(theme){
     if(val) val.textContent = '80 %';
   } else if(typeof applyBrightness === 'function'){
     // Réappliquer la brightness courante avec le nouveau contexte de thème
-    // (le clamp à 100% en mode clair se fait dans applyBrightness)
+    // (en mode clair, le maintien à 100 % en mode auto se fait dans applyBrightness)
     const currentBrightness = parseInt(document.body.dataset.brightness || '100', 10);
     applyBrightness(currentBrightness);
   }
@@ -37138,22 +37138,17 @@ function toggleTheme(){
   const currentIsLight = document.body.classList.contains('theme-light');
   applyTheme(currentIsLight ? 'dark' : 'light');
 }
-/* Le site s'ouvre systematiquement en mode sombre : c'est la direction
-   artistique de reference, celle sur laquelle le logo et les couleurs
-   sont calibres. Le mode choisi pendant la visite reste actif jusqu'au
-   prochain chargement de page.
-
-   Pour revenir au comportement inverse (retrouver le dernier mode
-   choisi d'une visite a l'autre), passer FORCE_DARK_AU_CHARGEMENT
-   a false : rien d'autre n'est a modifier. */
-const FORCE_DARK_AU_CHARGEMENT = true;
+/* Le site s'ouvre dans le dernier mode choisi par le visiteur (sombre
+   par defaut). Pour l'ouvrir systematiquement en mode sombre, passer
+   FORCE_DARK_AU_CHARGEMENT a true : rien d'autre n'est a modifier. */
+const FORCE_DARK_AU_CHARGEMENT = false;
 
 function loadTheme(){
   let theme = 'dark';
   if(!FORCE_DARK_AU_CHARGEMENT){
     try {
       const stored = localStorage.getItem('netlearn-theme');
-      if(stored) theme = stored;
+      if(THEME_STATES.indexOf(stored) !== -1) theme = stored; // valeur non fiable : validée
     } catch(e){}
   }
   applyTheme(theme);
@@ -37177,8 +37172,10 @@ function computeAutoBrightness(){
 
 function applyBrightness(pct){
   document.body.classList.add('lum-filter');
-  // En mode clair : forcer 100% minimum (brightness < 1 assombrit, ce qu'on ne veut pas)
-  if(document.body.classList.contains('theme-light') && pct < 100) pct = 100;
+  // En mode clair, la luminosité AUTOMATIQUE reste à 100 % (l'assombrir le soir
+  // rendrait le fond crème grisâtre). Le réglage manuel, lui, s'applique.
+  const auto = document.getElementById('cb-lum-auto');
+  if(document.body.classList.contains('theme-light') && pct < 100 && auto && auto.checked) pct = 100;
   document.body.dataset.brightness = pct;
   updateBodyFilter();
   const val = document.getElementById('lum-value');
