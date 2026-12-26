@@ -11530,7 +11530,9 @@ body.high-contrast #nav-logo-text .nav-logo-word2 { color: #ffff00 !important; }
   animation-fill-mode: forwards !important;
 }
 body.theme-light #intro   { background: #f6efd9; --intro-glow: #b45309; --intro-glow-a: rgba(180,83,9,.38); }
-body.high-contrast #intro { background: #000000; --intro-glow: #ffff00; --intro-glow-a: rgba(255,255,0,.45); }
+/* !important : la règle générale du contraste élevé rend tous les fonds
+   transparents avec !important (voir CLAUDE.md, pièges connus). */
+body.high-contrast #intro { background: #000000 !important; --intro-glow: #ffff00; --intro-glow-a: rgba(255,255,0,.45); }
 
 #intro-inner {
   display: flex;
