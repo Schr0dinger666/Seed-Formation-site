@@ -12297,11 +12297,11 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           Domaines <span class="arrow">▾</span>
         </button>
         <div class="subjects-dropdown" id="subjects-dropdown">
-          <div class="subjects-item" onclick="showProgression();closeSubjectsMenu()">
+          <div class="subjects-item" tabindex="0" role="link" onclick="showProgression();closeSubjectsMenu()">
             Ma progression
           </div>
           <div style="height:1px;background:var(--bord);margin:.4rem .8rem"></div>
-          <div class="subjects-item" onclick="openDomain('network');closeSubjectsMenu()">
+          <div class="subjects-item" tabindex="0" role="link" onclick="openDomain('network');closeSubjectsMenu()">
             Réseaux &amp; Infrastructure
           </div>
           <div class="subjects-item locked">
@@ -12320,19 +12320,19 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           Documentation <span class="arrow">▾</span>
         </button>
         <div class="tools-dropdown" id="doc-dropdown">
-          <div class="tools-item" onclick="openDocumentation();closeDocMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openDocumentation();closeDocMenu()">
             Tout parcourir
           </div>
-          <div class="tools-item" onclick="openDocumentation('Tutoriel');closeDocMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openDocumentation('Tutoriel');closeDocMenu()">
             Tutoriel
           </div>
-          <div class="tools-item" onclick="openDocumentation('Exercice');closeDocMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openDocumentation('Exercice');closeDocMenu()">
             Exercice
           </div>
-          <div class="tools-item" onclick="openDocumentation('Fiche Mémo');closeDocMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openDocumentation('Fiche Mémo');closeDocMenu()">
             Fiche Mémo
           </div>
-          <div class="tools-item" onclick="openDocumentation('Ouvrage');closeDocMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openDocumentation('Ouvrage');closeDocMenu()">
             Ouvrage
           </div>
         </div>
@@ -12342,25 +12342,25 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           Outils <span class="arrow">▾</span>
         </button>
         <div class="tools-dropdown" id="tools-dropdown">
-          <div class="tools-item" onclick="openPasswordCheck();closeToolsMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openPasswordCheck();closeToolsMenu()">
             Vérificateur de mot de passe
           </div>
-          <div class="tools-item" onclick="openLeakCheck();closeToolsMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openLeakCheck();closeToolsMenu()">
             Simulateur de fuite de données
           </div>
-          <div class="tools-item" onclick="openScriptCheck();closeToolsMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openScriptCheck();closeToolsMenu()">
             Analyseur de scripts
           </div>
-          <div class="tools-item" onclick="openSubnetCraft();closeToolsMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openSubnetCraft();closeToolsMenu()">
             VLSM / FLSM
           </div>
-          <div class="tools-item" onclick="openPsuCalc();closeToolsMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openPsuCalc();closeToolsMenu()">
             Calculateur d'alimentation
           </div>
-          <div class="tools-item" onclick="openSpeedtest();closeToolsMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openSpeedtest();closeToolsMenu()">
             Test de connexion
           </div>
-          <div class="tools-item" onclick="openGlossaire();closeToolsMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openGlossaire();closeToolsMenu()">
             Glossaire IT
           </div>
         </div>
@@ -12370,25 +12370,25 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           Ressources <span class="arrow">▾</span>
         </button>
         <div class="tools-dropdown" id="resources-dropdown">
-          <div class="tools-item" onclick="openLinksUtiles();closeResourcesMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openLinksUtiles();closeResourcesMenu()">
             Liens utiles
           </div>
-          <div class="tools-item" onclick="openVeilleTech();closeResourcesMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openVeilleTech();closeResourcesMenu()">
             Veille technologique
           </div>
-          <div class="tools-item" onclick="openApprentissage();closeResourcesMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openApprentissage();closeResourcesMenu()">
             Apprentissage
           </div>
-          <div class="tools-item" onclick="openToolbox();closeResourcesMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openToolbox();closeResourcesMenu()">
             Toolbox
           </div>
-          <div class="tools-item" onclick="openSouverainete();closeResourcesMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openSouverainete();closeResourcesMenu()">
             Solutions &amp; souveraineté
           </div>
-          <div class="tools-item" onclick="openMetiersIT();closeResourcesMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openMetiersIT();closeResourcesMenu()">
             Métiers IT
           </div>
-          <div class="tools-item" onclick="openGlossaire();closeResourcesMenu()">
+          <div class="tools-item" tabindex="0" role="link" onclick="openGlossaire();closeResourcesMenu()">
             Glossaire IT
           </div>
         </div>
@@ -12412,15 +12412,15 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
 </nav>
 <div class="subnav" id="subnav">
   <div style="max-width:1400px;margin:0 auto;padding:0 2.5rem;display:flex;align-items:center;gap:0;width:100%">
-    <div class="subnav-item" id="snav-home" onclick="openLanding()">Domaines</div>
+    <div class="subnav-item" id="snav-home" tabindex="0" role="link" onclick="openLanding()">Domaines</div>
     <span class="subnav-sep" id="snav-sep1">›</span>
-    <div class="subnav-item" id="snav-domain" onclick="openNetworkHome()"></div>
+    <div class="subnav-item" id="snav-domain" tabindex="0" role="link" onclick="openNetworkHome()"></div>
     <span class="subnav-sep" id="snav-sep2" style="display:none">›</span>
     <div class="subnav-item" id="snav-parent" style="display:none"></div>
     <span class="subnav-sep" id="snav-sep3" style="display:none">›</span>
     <div class="subnav-item active" id="snav-module" style="display:none"></div>
     <div class="subnav-right" style="margin-left:auto;display:flex;align-items:center;gap:.75rem">
-      <div class="subnav-item" id="snav-progression" onclick="showProgression()" style="cursor:pointer;display:flex;align-items:center;gap:.4rem">
+      <div class="subnav-item" id="snav-progression" tabindex="0" role="link" onclick="showProgression()" style="cursor:pointer;display:flex;align-items:center;gap:.4rem">
         <svg viewBox="0 0 24 24" width="16" height="16" style="display:block" aria-hidden="true"><path d="M3 18 Q7 15 11 11 T21 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="21" cy="5" r="2" fill="currentColor"/></svg><span>Ma progression</span>
       </div>
       <div id="pause-timer-floating" title="Temps avant la prochaine suggestion de pause" style="display:none">
@@ -12498,7 +12498,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
             </svg>
           </div>
           <h3 class="accueil-feature-title">Ateliers pratiques</h3>
-          <p class="accueil-feature-desc">Mettez la main dans le cambouis : câblage Ethernet, calcul de sous-réseaux (<a class="accueil-inline-link" onclick="event.stopPropagation();openLanding()">VLSM</a>), plans d'adressage complets, sandbox interactive. On apprend en faisant.</p>
+          <p class="accueil-feature-desc">Mettez la main dans le cambouis : câblage Ethernet, calcul de sous-réseaux (<a class="accueil-inline-link" tabindex="0" role="link" onclick="event.stopPropagation();openLanding()">VLSM</a>), plans d'adressage complets, sandbox interactive. On apprend en faisant.</p>
           <span class="accueil-feature-link">Découvrir les ateliers →</span>
         </div>
 
@@ -12577,7 +12577,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
             </svg>
           </div>
           <h3 class="accueil-feature-title"><span data-count="outils">7</span> outils en ligne</h3>
-          <p class="accueil-feature-desc">Utilisables directement dans le navigateur, sans installation&nbsp;: <a class="accueil-inline-link" onclick="event.stopPropagation();openSubnetCraft()">calculateur VLSM/FLSM</a>, <a class="accueil-inline-link" onclick="event.stopPropagation();openPasswordCheck()">testeur de mot de passe</a>, <a class="accueil-inline-link" onclick="event.stopPropagation();openScriptCheck()">analyseur de scripts</a>, <a class="accueil-inline-link" onclick="event.stopPropagation();openPsuCalc()">calculateur d'alimentation</a>, <a class="accueil-inline-link" onclick="event.stopPropagation();openSpeedtest()">test de connexion</a> et <a class="accueil-inline-link" onclick="event.stopPropagation();openGlossaire()">glossaire IT</a>.</p>
+          <p class="accueil-feature-desc">Utilisables directement dans le navigateur, sans installation&nbsp;: <a class="accueil-inline-link" tabindex="0" role="link" onclick="event.stopPropagation();openSubnetCraft()">calculateur VLSM/FLSM</a>, <a class="accueil-inline-link" tabindex="0" role="link" onclick="event.stopPropagation();openPasswordCheck()">testeur de mot de passe</a>, <a class="accueil-inline-link" tabindex="0" role="link" onclick="event.stopPropagation();openScriptCheck()">analyseur de scripts</a>, <a class="accueil-inline-link" tabindex="0" role="link" onclick="event.stopPropagation();openPsuCalc()">calculateur d'alimentation</a>, <a class="accueil-inline-link" tabindex="0" role="link" onclick="event.stopPropagation();openSpeedtest()">test de connexion</a> et <a class="accueil-inline-link" tabindex="0" role="link" onclick="event.stopPropagation();openGlossaire()">glossaire IT</a>.</p>
           <span class="accueil-feature-link">Ouvrir les outils →</span>
         </div>
 
@@ -12593,7 +12593,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
             </svg>
           </div>
           <h3 class="accueil-feature-title">Ressources triées — <span data-count="ressources">103</span> liens</h3>
-          <p class="accueil-feature-desc">Références officielles (<a class="accueil-inline-link" onclick="event.stopPropagation();openLinksUtiles()">liens utiles</a>), sources de <a class="accueil-inline-link" onclick="event.stopPropagation();openVeilleTech()">veille technologique</a>, sites d'<a class="accueil-inline-link" onclick="event.stopPropagation();openApprentissage()">apprentissage</a>. Que du contenu de qualité, vérifié à la main.</p>
+          <p class="accueil-feature-desc">Références officielles (<a class="accueil-inline-link" tabindex="0" role="link" onclick="event.stopPropagation();openLinksUtiles()">liens utiles</a>), sources de <a class="accueil-inline-link" tabindex="0" role="link" onclick="event.stopPropagation();openVeilleTech()">veille technologique</a>, sites d'<a class="accueil-inline-link" tabindex="0" role="link" onclick="event.stopPropagation();openApprentissage()">apprentissage</a>. Que du contenu de qualité, vérifié à la main.</p>
           <span class="accueil-feature-link">Consulter les ressources →</span>
         </div>
 
@@ -13954,7 +13954,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
 <div id="screen-cabling" class="screen">
   <div class="module-layout">
     <aside class="sidebar">
-      <div class="sidebar-back" onclick="openNetworkHome()">← Retour aux modules</div>
+      <div class="sidebar-back" tabindex="0" role="link" onclick="openNetworkHome()">← Retour aux modules</div>
       <div class="sidebar-sect">// atelier câblage</div>
       <div id="cabling-sidebar-nav"></div>
       <div class="score-box">
@@ -13969,7 +13969,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
 <div id="screen-vlsm-workshop" class="screen">
   <div class="module-layout">
     <aside class="sidebar">
-      <div class="sidebar-back" onclick="openNetworkHome()">← Retour aux modules</div>
+      <div class="sidebar-back" tabindex="0" role="link" onclick="openNetworkHome()">← Retour aux modules</div>
       <div class="sidebar-sect">// atelier VLSM</div>
       <div id="vlsm-sidebar-nav"></div>
       <div class="score-box">
@@ -13984,7 +13984,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
 <div id="screen-addressing-workshop" class="screen">
   <div class="module-layout">
     <aside class="sidebar">
-      <div class="sidebar-back" onclick="openNetworkHome()">← Retour aux modules</div>
+      <div class="sidebar-back" tabindex="0" role="link" onclick="openNetworkHome()">← Retour aux modules</div>
       <div class="sidebar-sect">// adressage IPv4</div>
       <div id="addr-sidebar-nav"></div>
       <div class="score-box">
@@ -13999,7 +13999,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
 <div id="screen-module" class="screen">
   <div class="module-layout">
     <aside class="sidebar">
-      <div class="sidebar-back" onclick="openNetworkHome()">← Retour aux modules</div>
+      <div class="sidebar-back" tabindex="0" role="link" onclick="openNetworkHome()">← Retour aux modules</div>
       <div class="sidebar-sect">// module_01 · bases réseau</div>
       <div id="sidebar-nav"></div>
       <div class="score-box">
@@ -14024,7 +14024,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
       <div class="topo-toolbar" id="topo-toolbar"></div>
       <div class="topo-topbar-right">
         <button onclick="resetTopo()" class="topo-reset-btn">↺ Réinitialiser</button>
-        <div class="topo-back" onclick="openNetworkHome()">← Menu</div>
+        <div class="topo-back" tabindex="0" role="link" onclick="openNetworkHome()">← Menu</div>
       </div>
     </div>
     <div class="topo-body">
@@ -14377,7 +14377,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
 <div id="screen-ccna-exam" class="screen">
   <div class="module-layout">
     <aside class="sidebar">
-      <div class="sidebar-back" onclick="ccnaGoBack()">← Retour</div>
+      <div class="sidebar-back" tabindex="0" role="link" onclick="ccnaGoBack()">← Retour</div>
       <div class="sidebar-sect" id="ccna-sidebar-title">// checkpoint</div>
       <div id="ccna-sidebar-nav"></div>
       <div class="score-box" style="margin-top:12px">
@@ -14603,7 +14603,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="st-server-note-body">
             <p class="st-server-note-title">Comment interpréter ces résultats</p>
-            <p>Ce test mesure votre débit vers <strong>notre serveur hébergé chez OVH en mutualisé</strong>, situé dans un datacenter en France (Roubaix ou Gravelines selon l'infrastructure OVH). Les résultats peuvent être <strong>10 à 30 % plus faibles</strong> que sur Speedtest.net ou nPerf, qui utilisent des serveurs dédiés directement chez votre opérateur (peering privilégié) et sont géographiquement plus proches de vous. C'est <strong>normal et attendu</strong> : notre test reflète l'expérience quotidienne vers un site web standard, tandis que les autres montrent le débit maximal théorique dans les meilleures conditions. La <span class="st-server-note-link" onclick="stGoToTab('faq')">FAQ ci-dessous</span> détaille les raisons techniques.</p>
+            <p>Ce test mesure votre débit vers <strong>notre serveur hébergé chez OVH en mutualisé</strong>, situé dans un datacenter en France (Roubaix ou Gravelines selon l'infrastructure OVH). Les résultats peuvent être <strong>10 à 30 % plus faibles</strong> que sur Speedtest.net ou nPerf, qui utilisent des serveurs dédiés directement chez votre opérateur (peering privilégié) et sont géographiquement plus proches de vous. C'est <strong>normal et attendu</strong> : notre test reflète l'expérience quotidienne vers un site web standard, tandis que les autres montrent le débit maximal théorique dans les meilleures conditions. La <span class="st-server-note-link" tabindex="0" role="link" onclick="stGoToTab('faq')">FAQ ci-dessous</span> détaille les raisons techniques.</p>
           </div>
         </div>
 
@@ -15677,7 +15677,7 @@ Note = (Débit_desc × 30%)<br>
       <div class="legal-placeholder">
         <h2>Document en cours de rédaction</h2>
         <p>Les conditions générales d'utilisation seront prochainement disponibles sur cette page.</p>
-        <p>En attendant, consultez les <a onclick="openMentions()">mentions légales</a> pour toute information concernant l'éditeur et les responsabilités.</p>
+        <p>En attendant, consultez les <a tabindex="0" role="link" onclick="openMentions()">mentions légales</a> pour toute information concernant l'éditeur et les responsabilités.</p>
         <p>Pour toute question, contactez-nous à <a href="mailto:contact@seed-formation.com">contact@seed-formation.com</a>.</p>
       </div>
     </div>
@@ -15697,7 +15697,7 @@ Note = (Débit_desc × 30%)<br>
         <h2>Document en cours de rédaction</h2>
         <p>La politique de confidentialité détaillée sera prochainement disponible sur cette page.</p>
         <p>En résumé&nbsp;: <strong>aucune donnée personnelle n'est collectée</strong> sur ce site. Votre progression, vos préférences d'accessibilité et de thème sont stockées uniquement dans votre navigateur (<code>localStorage</code>) et ne quittent jamais votre appareil.</p>
-        <p>Pour plus d'informations, consultez les <a onclick="openMentions()">mentions légales</a>, section « Données personnelles ».</p>
+        <p>Pour plus d'informations, consultez les <a tabindex="0" role="link" onclick="openMentions()">mentions légales</a>, section « Données personnelles ».</p>
       </div>
     </div>
   </div>
@@ -15748,9 +15748,9 @@ Note = (Débit_desc × 30%)<br>
       <div class="footer-col">
         <h4 class="footer-col-title">À propos</h4>
         <ul class="footer-links">
-          <li><a onclick="openAccueil()">Notre mission</a></li>
-          <li><a onclick="openAccueil()">Comment ça marche</a></li>
-          <li><a onclick="openAccueil()">Pour qui</a></li>
+          <li><a tabindex="0" role="link" onclick="openAccueil()">Notre mission</a></li>
+          <li><a tabindex="0" role="link" onclick="openAccueil()">Comment ça marche</a></li>
+          <li><a tabindex="0" role="link" onclick="openAccueil()">Pour qui</a></li>
         </ul>
       </div>
 
@@ -15758,13 +15758,13 @@ Note = (Débit_desc × 30%)<br>
       <div class="footer-col">
         <h4 class="footer-col-title">Ressources</h4>
         <ul class="footer-links">
-          <li><a onclick="openLanding()">Modules</a></li>
-          <li><a onclick="openLanding()">Ateliers pratiques</a></li>
-          <li><a onclick="openToolbox()">Toolbox</a></li>
-          <li><a onclick="openGlossaire()">Glossaire IT</a></li>
-          <li><a onclick="openDocumentation()">Documentation</a></li>
-          <li><a onclick="openMetiersIT()">Métiers IT</a></li>
-          <li><a onclick="openSouverainete()">Solutions souveraines</a></li>
+          <li><a tabindex="0" role="link" onclick="openLanding()">Modules</a></li>
+          <li><a tabindex="0" role="link" onclick="openLanding()">Ateliers pratiques</a></li>
+          <li><a tabindex="0" role="link" onclick="openToolbox()">Toolbox</a></li>
+          <li><a tabindex="0" role="link" onclick="openGlossaire()">Glossaire IT</a></li>
+          <li><a tabindex="0" role="link" onclick="openDocumentation()">Documentation</a></li>
+          <li><a tabindex="0" role="link" onclick="openMetiersIT()">Métiers IT</a></li>
+          <li><a tabindex="0" role="link" onclick="openSouverainete()">Solutions souveraines</a></li>
         </ul>
       </div>
 
@@ -15782,10 +15782,10 @@ Note = (Débit_desc × 30%)<br>
       <div class="footer-col">
         <h4 class="footer-col-title">Légal</h4>
         <ul class="footer-links">
-          <li><a onclick="openMentions()">Mentions légales</a></li>
-          <li><a onclick="openCGU()">CGU</a></li>
-          <li><a onclick="openConfidentialite()">Confidentialité</a></li>
-          <li><a onclick="openCookies()">Cookies</a></li>
+          <li><a tabindex="0" role="link" onclick="openMentions()">Mentions légales</a></li>
+          <li><a tabindex="0" role="link" onclick="openCGU()">CGU</a></li>
+          <li><a tabindex="0" role="link" onclick="openConfidentialite()">Confidentialité</a></li>
+          <li><a tabindex="0" role="link" onclick="openCookies()">Cookies</a></li>
         </ul>
       </div>
 
@@ -15805,7 +15805,7 @@ Note = (Débit_desc × 30%)<br>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>
       </svg>
-      <span>Certains contenus de ce site ont été rédigés avec l'assistance d'outils d'intelligence artificielle et validés sous responsabilité éditoriale humaine. <a onclick="openMentions()">En savoir plus</a></span>
+      <span>Certains contenus de ce site ont été rédigés avec l'assistance d'outils d'intelligence artificielle et validés sous responsabilité éditoriale humaine. <a tabindex="0" role="link" onclick="openMentions()">En savoir plus</a></span>
     </div>
 
   </div>
