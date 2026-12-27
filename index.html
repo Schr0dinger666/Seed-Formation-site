@@ -12473,7 +12473,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
 
       <div class="accueil-features-grid">
 
-        <div class="accueil-feature-card accueil-feature-cyan" onclick="openLanding()">
+        <div class="accueil-feature-card accueil-feature-cyan" tabindex="0" role="link" onclick="openLanding()">
           <div class="accueil-feature-icon">
             <!-- Diplôme / Mortier -->
             <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -12488,7 +12488,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           <span class="accueil-feature-link">Explorer les modules →</span>
         </div>
 
-        <div class="accueil-feature-card accueil-feature-orange" onclick="openLanding()">
+        <div class="accueil-feature-card accueil-feature-orange" tabindex="0" role="link" onclick="openLanding()">
           <div class="accueil-feature-icon">
             <!-- Roue crantée / engrenage -->
             <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -12501,7 +12501,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           <span class="accueil-feature-link">Découvrir les ateliers →</span>
         </div>
 
-        <div class="accueil-feature-card accueil-feature-violet" onclick="openMetiersIT()">
+        <div class="accueil-feature-card accueil-feature-violet" tabindex="0" role="link" onclick="openMetiersIT()">
           <div class="accueil-feature-icon">
             <!-- Mallette de business -->
             <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -12516,7 +12516,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           <span class="accueil-feature-link">Explorer les métiers →</span>
         </div>
 
-        <div class="accueil-feature-card accueil-feature-green" onclick="openToolbox()">
+        <div class="accueil-feature-card accueil-feature-green" tabindex="0" role="link" onclick="openToolbox()">
           <div class="accueil-feature-icon">
             <!-- Boîte à outils -->
             <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -12532,7 +12532,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           <span class="accueil-feature-link">Ouvrir la toolbox →</span>
         </div>
 
-        <div class="accueil-feature-card accueil-feature-amber" onclick="openSouverainete()">
+        <div class="accueil-feature-card accueil-feature-amber" tabindex="0" role="link" onclick="openSouverainete()">
           <div class="accueil-feature-icon">
             <!-- Bouclier avec étoiles UE -->
             <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -12552,7 +12552,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           <span class="accueil-feature-link">Voir les solutions →</span>
         </div>
 
-        <div class="accueil-feature-card accueil-feature-violet" onclick="openGlossaire()">
+        <div class="accueil-feature-card accueil-feature-violet" tabindex="0" role="link" onclick="openGlossaire()">
           <div class="accueil-feature-icon">
             <!-- Livre ouvert : glossaire -->
             <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -12566,7 +12566,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           <span class="accueil-feature-link">Consulter le glossaire →</span>
         </div>
 
-        <div class="accueil-feature-card accueil-feature-cyan" onclick="openToolbox()">
+        <div class="accueil-feature-card accueil-feature-cyan" tabindex="0" role="link" onclick="openToolbox()">
           <div class="accueil-feature-icon">
             <!-- Cle a molette et curseur : outils en ligne -->
             <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -12580,7 +12580,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           <span class="accueil-feature-link">Ouvrir les outils →</span>
         </div>
 
-        <div class="accueil-feature-card accueil-feature-pink" onclick="openLinksUtiles()">
+        <div class="accueil-feature-card accueil-feature-pink" tabindex="0" role="link" onclick="openLinksUtiles()">
           <div class="accueil-feature-icon">
             <!-- Pile de livres -->
             <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -37519,14 +37519,19 @@ function closeShortcutsHelp(){
 }
 
 // ═══════════════════════════════════════════════════════════════
-// Cartes de modules au clavier : atteintes par Tab (tabindex="0"),
-// ouvertes par Entrée ou Espace comme un bouton. Écoute en phase de
-// capture pour passer avant le raccourci Entrée = Valider.
+// Éléments cliquables non natifs au clavier (cartes de modules, cartes
+// de l'accueil…) : atteints par Tab (tabindex="0"), activés comme un
+// bouton ou un lien. Écoute en phase de capture pour passer avant le
+// raccourci Entrée = Valider.
 // ═══════════════════════════════════════════════════════════════
 document.addEventListener('keydown', function(e){
   if(e.key !== 'Enter' && e.key !== ' ') return;
   const t = e.target;
-  if(!t || !t.classList || !t.classList.contains('module-card') || t.getAttribute('role') !== 'button') return;
+  if(!t || !t.getAttribute || !t.hasAttribute('onclick') || t.tagName === 'BUTTON' || t.tagName === 'INPUT') return;
+  // Éléments cliquables rendus focalisables (tabindex="0") : role="button"
+  // répond à Entrée et Espace, role="link" à Entrée seule, comme en natif.
+  const role = t.getAttribute('role');
+  if(role !== 'button' && !(role === 'link' && e.key === 'Enter')) return;
   e.preventDefault();
   e.stopPropagation();
   t.click();
