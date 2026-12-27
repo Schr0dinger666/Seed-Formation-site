@@ -3249,7 +3249,8 @@ body.theme-light #shortcuts-help-modal kbd {
   border: 1px solid rgba(0,229,255,.30);
   border-radius: 999px !important;
   backdrop-filter: blur(8px);
-  z-index: 7990 !important; /* sous le voile du panneau d'accessibilité (8000) */
+  z-index: 95 !important; /* sous la nav (100) et le fil d'Ariane (99), donc sous leurs menus
+                               déroulants ; au-dessus des barres de filtres collantes (90) */
   display: none;
   align-items: center;
   justify-content: center;
@@ -12723,7 +12724,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
     </div>
     <div class="domain-grid">
 
-      <div class="domain-card" onclick="showProgression()" style="border-color:rgba(59,130,246,.3)">
+      <div class="domain-card" tabindex="0" role="link" onclick="showProgression()" style="border-color:rgba(59,130,246,.3)">
         <div class="domain-card-illo" style="height:160px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative">
   <svg class="svg-dark-only" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="position:absolute;top:0;left:0;width:100%;height:100%">
   <rect width="360" height="200" fill="#0a1a2f"/>
@@ -12766,7 +12767,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         </div>
       </div>
 
-      <div class="domain-card" onclick="openDomain('network')" style="border-color:rgba(0,229,255,.3)">
+      <div class="domain-card" tabindex="0" role="link" onclick="openDomain('network')" style="border-color:rgba(0,229,255,.3)">
         <div class="domain-card-illo" style="height:160px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative">
   <svg class="svg-dark-only" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="position:absolute;top:0;left:0;width:100%;height:100%">
   <rect width="360" height="200" fill="#0a1220"/>
