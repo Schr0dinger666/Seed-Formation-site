@@ -1366,6 +1366,9 @@ body.theme-contrast .addr-explanation { background: #000 !important; border-left
 /* Contraste élevé : la règle générale efface tout fond ; la grille de
    placement est rétablie par l'ID (seul sélecteur qui passe devant). */
 body.high-contrast #topo-canvas-wrap{background-image:radial-gradient(circle,rgba(255,255,255,.6) 1.2px,transparent 1.2px) !important;background-size:20px 20px !important}
+/* Thème clair : la passe themes/clair/ pose un fond uni sur [class*="canvas-wrap"] ;
+   la grille revient dans la couleur des bordures du thème. */
+body.theme-light #topo-canvas-wrap{background-image:radial-gradient(circle,var(--bord2) 1px,transparent 1px) !important;background-size:20px 20px !important}
 .topo-svg{position:absolute;top:0;left:0;pointer-events:none;z-index:20;overflow:visible}
 .topo-canvas{position:relative;min-width:3000px;min-height:2000px}
 .topo-drop-hint{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);color:var(--txt3);font-size:.8rem;font-family:monospace;text-align:center;pointer-events:none;line-height:2.2}
