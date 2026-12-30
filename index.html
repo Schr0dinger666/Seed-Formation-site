@@ -2664,11 +2664,10 @@ body.high-contrast #shortcuts-panel {
   border-radius: 4px !important;
 }
 
-/* FIX NAV EN HAUTE CONTRASTE : renforcement final (placé après toutes les autres règles)
-   pour éviter que le contenu passe en transparence derrière la barre de nav */
-body.high-contrast nav,
-body.high-contrast > nav,
-html body.high-contrast nav {
+/* Nav opaque en contraste élevé : sans ID, la règle générale
+   body.high-contrast :not(kbd)… (0,3,2) l'emporte et rend le fond
+   transparent. L'ID remplace l'ancien forçage en JavaScript (applyTheme). */
+body.high-contrast #site-nav {
   position: sticky !important;
   top: 0 !important;
   z-index: 99999 !important;
@@ -2680,7 +2679,6 @@ html body.high-contrast nav {
   border-radius: 0 !important;
   border: none !important;
   border-bottom: 2px solid #ffff00 !important;
-  box-shadow: 0 2px 0 #000000, 0 4px 12px rgba(0,0,0,.9) !important;
   isolation: isolate !important;
 }
 body.high-contrast .subnav {
@@ -11124,7 +11122,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
   </div>
 </div>
 
-<nav>
+<nav id="site-nav">
   <div class="nav-inner">
     <a class="nav-logo" href="#" onclick="openAccueil()">
       <div class="nav-logo-mark" id="nav-logo-mark">
@@ -35949,36 +35947,6 @@ function applyTheme(theme){
     el.classList.toggle('active', el.getAttribute('data-theme') === theme);
   });
   try { localStorage.setItem('netlearn-theme', theme); } catch(e){}
-
-  // Forcer les styles de la nav en JS pour le mode contraste élevé
-  // (car le filter appliqué sur body peut casser le rendu opaque)
-  const navEl = document.querySelector('nav');
-  if(navEl){
-    if(theme === 'contrast'){
-      navEl.style.setProperty('background', '#000000', 'important');
-      navEl.style.setProperty('background-color', '#000000', 'important');
-      navEl.style.setProperty('backdrop-filter', 'none', 'important');
-      navEl.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
-      navEl.style.setProperty('opacity', '1', 'important');
-      navEl.style.setProperty('z-index', '99999', 'important');
-      navEl.style.setProperty('border-bottom', '2px solid #ffff00', 'important');
-      navEl.style.setProperty('isolation', 'isolate', 'important');
-      navEl.style.setProperty('position', 'sticky', 'important');
-      navEl.style.setProperty('top', '0', 'important');
-    } else {
-      // Retirer les styles inline pour laisser reprendre le CSS
-      navEl.style.removeProperty('background');
-      navEl.style.removeProperty('background-color');
-      navEl.style.removeProperty('backdrop-filter');
-      navEl.style.removeProperty('-webkit-backdrop-filter');
-      navEl.style.removeProperty('opacity');
-      navEl.style.removeProperty('z-index');
-      navEl.style.removeProperty('border-bottom');
-      navEl.style.removeProperty('isolation');
-      navEl.style.removeProperty('position');
-      navEl.style.removeProperty('top');
-    }
-  }
 
   // Contraste élevé : forcer 80% de luminosité pour éviter la brûlure des yeux
   if(theme === 'contrast'){
