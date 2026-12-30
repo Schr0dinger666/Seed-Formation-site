@@ -7301,6 +7301,9 @@ body.theme-light {
   --sec-rouge:         #922418;
   --sec-ciel:          #7c6849;
   --sec-orange-clair:  #9a3412;
+  --sec-bleu:          #7c6849;
+  /* --sec-emeraude et --sec-mauve : aucune règle ne les remappait, ils
+     gardent leur valeur du mode sombre */
   --warn:      #b45309;
   /* alias */
   --surf1: var(--surf);
@@ -12444,7 +12447,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
       <div class="a11y-bar">
         <button class="a11y-btn" id="btn-a11y" onclick="toggleA11y()">
   <svg class="a11y-ico" viewBox="0 0 640 512" aria-hidden="true">
-    <path style="fill:#ffab40" fill="#ffab40" d="M496.1 385.7l14.2 28.7c3.9 7.9.7 17.5-7.2 21.4l-65.5 32.9c-16 8-35.6 1.2-43.2-15L331.7 320H192c-15.9 0-29.4-11.7-31.7-27.5C126.4 55.3 128.4 70 128 64c0-36.4 30.3-65.6 67.1-63.9 33.3 1.5 60 28.9 60.9 62.2.9 32.9-23.2 60.4-54.6 65l4.7 32.7H336c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H215.2l4.6 32H352c12.4 0 23.6 7.2 28.9 18.4L438.5 396.8l36.2-18.3c7.9-3.9 17.5-.7 21.4 7.2zM311.4 352h-24.5c-8.9 45-48.6 79-96.2 79-53.9 0-97.7-43.9-97.7-97.7 0-40.6 24.9-75.5 60.3-90.2-1.4-3.6-2.2-7.4-2.5-11.4l-5.3-37.4C60.3 220.1 16 279.9 16 349.2 16 436 86 512 174.7 512c76.6 0 140.4-54.7 155.1-127.1l-18.5-32.9z"/>
+    <path style="fill:var(--amber)" fill="#ffab40" d="M496.1 385.7l14.2 28.7c3.9 7.9.7 17.5-7.2 21.4l-65.5 32.9c-16 8-35.6 1.2-43.2-15L331.7 320H192c-15.9 0-29.4-11.7-31.7-27.5C126.4 55.3 128.4 70 128 64c0-36.4 30.3-65.6 67.1-63.9 33.3 1.5 60 28.9 60.9 62.2.9 32.9-23.2 60.4-54.6 65l4.7 32.7H336c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H215.2l4.6 32H352c12.4 0 23.6 7.2 28.9 18.4L438.5 396.8l36.2-18.3c7.9-3.9 17.5-.7 21.4 7.2zM311.4 352h-24.5c-8.9 45-48.6 79-96.2 79-53.9 0-97.7-43.9-97.7-97.7 0-40.6 24.9-75.5 60.3-90.2-1.4-3.6-2.2-7.4-2.5-11.4l-5.3-37.4C60.3 220.1 16 279.9 16 349.2 16 436 86 512 174.7 512c76.6 0 140.4-54.7 155.1-127.1l-18.5-32.9z"/>
   </svg>
   <span id="a11y-btn-label">Accessibilité</span>
 </button>
@@ -12772,7 +12775,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
     </div>
     <div class="domain-grid">
 
-      <div class="domain-card" tabindex="0" role="link" onclick="showProgression()" style="border-color:rgba(59,130,246,.3)">
+      <div class="domain-card" tabindex="0" role="link" onclick="showProgression()" style="border-color:color-mix(in srgb, var(--sec-bleu) 30%, transparent)">
         <div class="domain-card-illo" style="height:160px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative">
   <svg class="svg-dark-only" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="position:absolute;top:0;left:0;width:100%;height:100%">
   <rect width="360" height="200" fill="#0a1a2f"/>
@@ -13347,63 +13350,63 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ FRANCE ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ FRANCE ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="link-grid-fr"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ EUROPE ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ EUROPE ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="link-grid-eu"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ INTERNATIONAL ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ INTERNATIONAL ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="link-grid-intl"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#38bdf8)"></div>
-      <span class="neon-divider-label" style="color:#38bdf8;border-color:#38bdf840;background:rgba(56,189,248,.06);box-shadow:0 0 12px rgba(56,189,248,.15)">✦ EMPLOI IT ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#38bdf8,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-ciel))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-ciel);border-color:color-mix(in srgb, var(--sec-ciel) 25.098%, transparent);background:color-mix(in srgb, var(--sec-ciel) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-ciel) 15%, transparent)">✦ EMPLOI IT ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-ciel),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="link-grid-jobs"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#34d399)"></div>
-      <span class="neon-divider-label" style="color:#34d399;border-color:#34d39940;background:rgba(52,211,153,.06);box-shadow:0 0 12px rgba(52,211,153,.15)">✦ ALTERNANCE &amp; STAGE ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#34d399,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-emeraude))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-emeraude);border-color:color-mix(in srgb, var(--sec-emeraude) 25.098%, transparent);background:color-mix(in srgb, var(--sec-emeraude) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-emeraude) 15%, transparent)">✦ ALTERNANCE &amp; STAGE ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-emeraude),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="link-grid-alternance"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#c084fc)"></div>
-      <span class="neon-divider-label" style="color:#c084fc;border-color:#c084fc40;background:rgba(192,132,252,.06);box-shadow:0 0 12px rgba(192,132,252,.15)">✦ FREELANCE ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#c084fc,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-mauve))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-mauve);border-color:color-mix(in srgb, var(--sec-mauve) 25.098%, transparent);background:color-mix(in srgb, var(--sec-mauve) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-mauve) 15%, transparent)">✦ FREELANCE ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-mauve),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="link-grid-freelance"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#fb923c)"></div>
-      <span class="neon-divider-label" style="color:#fb923c;border-color:#fb923c40;background:rgba(251,146,60,.06);box-shadow:0 0 12px rgba(251,146,60,.15)">✦ CERTIFICATIONS &amp; DIPLÔMES ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#fb923c,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange-clair))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange-clair);border-color:color-mix(in srgb, var(--sec-orange-clair) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange-clair) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange-clair) 15%, transparent)">✦ CERTIFICATIONS &amp; DIPLÔMES ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange-clair),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="link-grid-certif"></div>
@@ -13436,18 +13439,18 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ 🇫🇷 FRANCOPHONE ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ 🇫🇷 FRANCOPHONE ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="veille-grid-fr"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ 🌍 INTERNATIONAL ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ 🌍 INTERNATIONAL ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="veille-grid-intl"></div>
@@ -13480,18 +13483,18 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ 🇫🇷 FRANCOPHONE ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ 🇫🇷 FRANCOPHONE ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="apprentissage-grid-fr"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ 🌍 INTERNATIONAL ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ 🌍 INTERNATIONAL ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="apprentissage-grid-intl"></div>
@@ -13535,171 +13538,171 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
       Aucun outil ne correspond à ces filtres.
     </div>
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ RÉSEAU : SIMULATION, ANALYSE &amp; SCAN ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ RÉSEAU : SIMULATION, ANALYSE &amp; SCAN ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-net"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ TERMINAUX, SSH &amp; TRANSFERT DE FICHIERS ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ TERMINAUX, SSH &amp; TRANSFERT DE FICHIERS ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-ssh"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ PRISE EN MAIN À DISTANCE ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ PRISE EN MAIN À DISTANCE ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-remote"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ VIRTUALISATION ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ VIRTUALISATION ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-virt"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ BOOT USB &amp; LIVE ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ BOOT USB &amp; LIVE ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-boot"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ DIAGNOSTIC SYSTÈME WINDOWS ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ DIAGNOSTIC SYSTÈME WINDOWS ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-diag"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ PARTITIONNEMENT, CLONAGE &amp; RÉCUPÉRATION ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ PARTITIONNEMENT, CLONAGE &amp; RÉCUPÉRATION ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-part"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ SAUVEGARDE &amp; SYNCHRONISATION ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ SAUVEGARDE &amp; SYNCHRONISATION ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-backup"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ ÉDITEURS DE TEXTE ET DE CODE ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ ÉDITEURS DE TEXTE ET DE CODE ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-code"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ DÉVELOPPEMENT : API &amp; GIT ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ DÉVELOPPEMENT : API &amp; GIT ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-dev"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ DIAGRAMMES &amp; SCHÉMAS ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ DIAGRAMMES &amp; SCHÉMAS ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-schema"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ BUREAUTIQUE &amp; PDF ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ BUREAUTIQUE &amp; PDF ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-office"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ NOTES &amp; DOCUMENTATION ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ NOTES &amp; DOCUMENTATION ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-notes"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ CAPTURE D'ÉCRAN &amp; ENREGISTREMENT ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ CAPTURE D'ÉCRAN &amp; ENREGISTREMENT ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-capture"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ MULTIMÉDIA (AUDIO, VIDÉO, IMAGE) ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ MULTIMÉDIA (AUDIO, VIDÉO, IMAGE) ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-multi"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ COMPRESSION &amp; ARCHIVAGE ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ COMPRESSION &amp; ARCHIVAGE ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-compress"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ SÉCURITÉ : MOTS DE PASSE &amp; CHIFFREMENT ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ SÉCURITÉ : MOTS DE PASSE &amp; CHIFFREMENT ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-sec"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ NAVIGATION WEB &amp; CONFIDENTIALITÉ ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ NAVIGATION WEB &amp; CONFIDENTIALITÉ ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-web"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ UTILITAIRES DIVERS ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ UTILITAIRES DIVERS ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="toolbox-grid-misc"></div>
@@ -13806,162 +13809,162 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ SYSTÈMES D'EXPLOITATION ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ SYSTÈMES D'EXPLOITATION ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-os"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ VIRTUALISATION (HYPERVISEURS) ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ VIRTUALISATION (HYPERVISEURS) ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-virt"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ CONTENEURS &amp; ORCHESTRATION ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ CONTENEURS &amp; ORCHESTRATION ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-cont"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ TÉLÉPHONIE IP &amp; COMMUNICATIONS UNIFIÉES ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ TÉLÉPHONIE IP &amp; COMMUNICATIONS UNIFIÉES ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-tel"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ SUPERVISION &amp; MONITORING ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ SUPERVISION &amp; MONITORING ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-supv"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ CLOUD COMPUTING (IAAS/PAAS) ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ CLOUD COMPUTING (IAAS/PAAS) ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-cloud"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ SAUVEGARDE &amp; PROTECTION DES DONNÉES ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ SAUVEGARDE &amp; PROTECTION DES DONNÉES ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-backup"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ RÉSEAU &amp; SÉCURITÉ PÉRIMÉTRIQUE (FIREWALL / UTM) ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ RÉSEAU &amp; SÉCURITÉ PÉRIMÉTRIQUE (FIREWALL / UTM) ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-fw"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ ANNUAIRE, AUTHENTIFICATION &amp; IAM ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ ANNUAIRE, AUTHENTIFICATION &amp; IAM ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-iam"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ MESSAGERIE &amp; COLLABORATION ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ MESSAGERIE &amp; COLLABORATION ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-mail"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ BASES DE DONNÉES ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ BASES DE DONNÉES ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-bdd"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ STOCKAGE ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ STOCKAGE ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-stor"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ SIEM &amp; CYBERSÉCURITÉ OPÉRATIONNELLE ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ SIEM &amp; CYBERSÉCURITÉ OPÉRATIONNELLE ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-siem"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ ITSM (GESTION DES SERVICES IT) ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ ITSM (GESTION DES SERVICES IT) ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-itsm"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ CI/CD &amp; FORGES LOGICIELLES ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ CI/CD &amp; FORGES LOGICIELLES ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-cicd"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ INFRASTRUCTURE AS CODE &amp; AUTOMATISATION ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ INFRASTRUCTURE AS CODE &amp; AUTOMATISATION ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-iac"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ VDI &amp; GESTION DE POSTES ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ VDI &amp; GESTION DE POSTES ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-vdi"></div>
     </div>
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#f97316)"></div>
-      <span class="neon-divider-label" style="color:#f97316;border-color:#f9731640;background:rgba(249,115,22,.06);box-shadow:0 0 12px rgba(249,115,22,.15)">✦ AUTRES OUTILS DEV &amp; PRODUCTIVITÉ ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#f97316,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-orange))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-orange);border-color:color-mix(in srgb, var(--sec-orange) 25.098%, transparent);background:color-mix(in srgb, var(--sec-orange) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-orange) 15%, transparent)">✦ AUTRES OUTILS DEV &amp; PRODUCTIVITÉ ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-orange),transparent)"></div>
     </div>
     <div class="home-section">
       <div class="link-grid" id="souv-grid-dev"></div>
@@ -14092,15 +14095,15 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
 <div id="screen-ccna1" class="screen">
   <div class="home-wrap">
     <div class="neon-divider" style="margin-bottom:28px">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#8b5cf6)"></div>
-      <span class="neon-divider-label" style="color:#8b5cf6;border-color:#8b5cf640;background:#8b5cf608;box-shadow:0 0 12px #8b5cf625">// ITNv7 · CCNA 1 · Introduction aux réseaux</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#8b5cf6,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-violet))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-violet);border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);background:color-mix(in srgb, var(--sec-violet) 3.137%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-violet) 14.51%, transparent)">// ITNv7 · CCNA 1 · Introduction aux réseaux</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-violet),transparent)"></div>
     </div>
-    <div class="section-title" style="color:#8b5cf6">Examens Checkpoint</div>
+    <div class="section-title" style="color:var(--sec-violet)">Examens Checkpoint</div>
     <div class="home-section" style="max-width:100%">
       <div class="ccna-checkpoint-grid">
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,1)" style="border-color:#8b5cf640">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_01</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,1)" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_01</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14110,11 +14113,11 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 1·3</div>
           <div class="mod-desc">Connectivité des réseaux de base et les communications</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">40 questions</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(139,92,246,.15)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_CP1&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">40 questions</span></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--sec-violet) 15%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_CP1&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,2)" style="border-color:rgba(139,92,246,.2)">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_02</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,2)" style="border-color:color-mix(in srgb, var(--sec-violet) 20%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_02</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14124,11 +14127,11 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 4·7</div>
           <div class="mod-desc">Concepts d'Ethernet</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">59 questions</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(139,92,246,.15)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_CP2&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">59 questions</span></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--sec-violet) 15%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_CP2&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,3)" style="border-color:rgba(139,92,246,.2)">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_03</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,3)" style="border-color:color-mix(in srgb, var(--sec-violet) 20%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_03</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14138,11 +14141,11 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 8·10</div>
           <div class="mod-desc">Communication entre les réseaux</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">63 questions</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(139,92,246,.15)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_CP3&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">63 questions</span></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--sec-violet) 15%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_CP3&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,4)" style="border-color:rgba(139,92,246,.2)">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_04</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,4)" style="border-color:color-mix(in srgb, var(--sec-violet) 20%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_04</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14152,11 +14155,11 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 11·13</div>
           <div class="mod-desc">Adressage IP</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">57 questions</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(139,92,246,.15)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_CP4&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">57 questions</span></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--sec-violet) 15%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_CP4&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,5)" style="border-color:rgba(139,92,246,.2)">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_05</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,5)" style="border-color:color-mix(in srgb, var(--sec-violet) 20%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_05</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14166,11 +14169,11 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 14·15</div>
           <div class="mod-desc">Communications des applications du réseau</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">56 questions</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(139,92,246,.15)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_CP5&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">56 questions</span></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--sec-violet) 15%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_CP5&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,6)" style="border-color:rgba(139,92,246,.2)">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_06</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,6)" style="border-color:color-mix(in srgb, var(--sec-violet) 20%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_06</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14180,11 +14183,11 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 16·17</div>
           <div class="mod-desc">Création et sécurisation d'un réseau de petit taille</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">59 questions</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(139,92,246,.15)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_CP6&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">59 questions</span></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--sec-violet) 15%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_CP6&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCPPractice(1)" style="border-color:rgba(139,92,246,.3)">
-          <div class="mod-num" style="color:#8b5cf6">// practice_exam</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCPPractice(1)" style="border-color:color-mix(in srgb, var(--sec-violet) 30%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// practice_exam</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="6" y="6" width="40" height="40" rx="4" stroke="#8b5cf6" stroke-width="1.5" fill="#8b5cf610"/>
@@ -14195,11 +14198,11 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Practice Final Exam</div>
           <div class="mod-desc">ITNv7 · Examen blanc final</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Examen blanc</span><span class="mod-tag">55 questions</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(139,92,246,.15)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_PRACTICE&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Examen blanc</span><span class="mod-tag">55 questions</span></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--sec-violet) 15%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_PRACTICE&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCPFinal(1)" style="border-color:rgba(239,68,68,.3)">
-          <div class="mod-num" style="color:#ef4444">// examen_final</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCPFinal(1)" style="border-color:color-mix(in srgb, var(--sec-rouge) 30%, transparent)">
+          <div class="mod-num" style="color:var(--sec-rouge)">// examen_final</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="6" y="6" width="40" height="40" rx="4" stroke="#ef4444" stroke-width="1.5" fill="#ef444410"/>
@@ -14210,8 +14213,8 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Examen final du cours</div>
           <div class="mod-desc">CCNA 1 · ITNv7 · Toutes les questions</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#ef444440;color:#ef4444">Examen final</span><span class="mod-tag">121 questions</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(139,92,246,.15)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_FINAL&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-rouge) 25.098%, transparent);color:var(--sec-rouge)">Examen final</span><span class="mod-tag">121 questions</span></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--sec-violet) 15%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA1_FINAL&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
         </div>
       </div>
     </div>
@@ -14220,15 +14223,15 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
 <div id="screen-ccna2" class="screen">
   <div class="home-wrap">
     <div class="neon-divider" style="margin-bottom:28px">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#8b5cf6)"></div>
-      <span class="neon-divider-label" style="color:#8b5cf6;border-color:#8b5cf640;background:#8b5cf608;box-shadow:0 0 12px #8b5cf625">// SRWEv7 · CCNA 2 · Commutation, routage & Wi-Fi</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#8b5cf6,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-violet))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-violet);border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);background:color-mix(in srgb, var(--sec-violet) 3.137%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-violet) 14.51%, transparent)">// SRWEv7 · CCNA 2 · Commutation, routage & Wi-Fi</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-violet),transparent)"></div>
     </div>
-    <div class="section-title" style="color:#8b5cf6">Examens Checkpoint</div>
+    <div class="section-title" style="color:var(--sec-violet)">Examens Checkpoint</div>
     <div class="home-section" style="max-width:100%">
       <div class="ccna-checkpoint-grid">
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,1)" style="border-color:#8b5cf640">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_01</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,1)" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_01</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14238,10 +14241,10 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 1·4</div>
           <div class="mod-desc">Concepts de Commutation, VLANs et Routage Inter-VLAN</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,2)" style="border-color:rgba(139,92,246,.2)">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_02</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,2)" style="border-color:color-mix(in srgb, var(--sec-violet) 20%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_02</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14251,10 +14254,10 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 5·6</div>
           <div class="mod-desc">Réseaux Redondants</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,3)" style="border-color:rgba(139,92,246,.2)">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_03</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,3)" style="border-color:color-mix(in srgb, var(--sec-violet) 20%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_03</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14264,10 +14267,10 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 7·9</div>
           <div class="mod-desc">Réseaux disponibles et fiables</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,4)" style="border-color:rgba(139,92,246,.2)">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_04</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,4)" style="border-color:color-mix(in srgb, var(--sec-violet) 20%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_04</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14277,10 +14280,10 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 10·13</div>
           <div class="mod-desc">Sécurité de couche 2 et réseau sans fil (WLAN)</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,5)" style="border-color:rgba(139,92,246,.2)">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_05</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,5)" style="border-color:color-mix(in srgb, var(--sec-violet) 20%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_05</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14290,10 +14293,10 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 14·16</div>
           <div class="mod-desc">Concepts de Routage et Configuration</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCPPractice(2)" style="border-color:rgba(139,92,246,.3)">
-          <div class="mod-num" style="color:#8b5cf6">// practice_exam</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCPPractice(2)" style="border-color:color-mix(in srgb, var(--sec-violet) 30%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// practice_exam</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="6" y="6" width="40" height="40" rx="4" stroke="#8b5cf6" stroke-width="1.5" fill="#8b5cf610"/>
@@ -14304,11 +14307,11 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Practice Final Exam</div>
           <div class="mod-desc">SRWEv7 · Examen blanc final</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Examen blanc</span><span class="mod-tag">55 questions</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(139,92,246,.15)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA2_PRACTICE&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Examen blanc</span><span class="mod-tag">55 questions</span></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--sec-violet) 15%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA2_PRACTICE&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCPFinal(2)" style="border-color:rgba(239,68,68,.3)">
-          <div class="mod-num" style="color:#ef4444">// examen_final</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCPFinal(2)" style="border-color:color-mix(in srgb, var(--sec-rouge) 30%, transparent)">
+          <div class="mod-num" style="color:var(--sec-rouge)">// examen_final</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="6" y="6" width="40" height="40" rx="4" stroke="#ef4444" stroke-width="1.5" fill="#ef444410"/>
@@ -14319,8 +14322,8 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Examen final du cours</div>
           <div class="mod-desc">CCNA 2 · SRWEv7 · Toutes les questions</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#ef444440;color:#ef4444">Examen final</span><span class="mod-tag">100 questions</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(139,92,246,.15)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA2_FINAL&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-rouge) 25.098%, transparent);color:var(--sec-rouge)">Examen final</span><span class="mod-tag">100 questions</span></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--sec-violet) 15%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA2_FINAL&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
         </div>
       </div>
     </div>
@@ -14329,15 +14332,15 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
 <div id="screen-ccna3" class="screen">
   <div class="home-wrap">
     <div class="neon-divider" style="margin-bottom:28px">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#8b5cf6)"></div>
-      <span class="neon-divider-label" style="color:#8b5cf6;border-color:#8b5cf640;background:#8b5cf608;box-shadow:0 0 12px #8b5cf625">// ENSAv7 · CCNA 3 · Entreprise, sécurité & automatisation</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#8b5cf6,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-violet))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-violet);border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);background:color-mix(in srgb, var(--sec-violet) 3.137%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-violet) 14.51%, transparent)">// ENSAv7 · CCNA 3 · Entreprise, sécurité & automatisation</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-violet),transparent)"></div>
     </div>
-    <div class="section-title" style="color:#8b5cf6">Examens Checkpoint</div>
+    <div class="section-title" style="color:var(--sec-violet)">Examens Checkpoint</div>
     <div class="home-section" style="max-width:100%">
       <div class="ccna-checkpoint-grid">
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,1)" style="border-color:#8b5cf640">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_01</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,1)" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_01</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14347,10 +14350,10 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 1·2</div>
           <div class="mod-desc">OSPF</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,2)" style="border-color:rgba(139,92,246,.2)">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_02</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,2)" style="border-color:color-mix(in srgb, var(--sec-violet) 20%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_02</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14360,10 +14363,10 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 3·5</div>
           <div class="mod-desc">Sécurité du réseau & ACL</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,3)" style="border-color:rgba(139,92,246,.2)">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_03</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,3)" style="border-color:color-mix(in srgb, var(--sec-violet) 20%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_03</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14373,10 +14376,10 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 6·8</div>
           <div class="mod-desc">WAN, VPN & IPSec</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,4)" style="border-color:rgba(139,92,246,.2)">
-          <div class="mod-num" style="color:#8b5cf6">// checkpoint_04</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCP(1,4)" style="border-color:color-mix(in srgb, var(--sec-violet) 20%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// checkpoint_04</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="4" y="8" width="44" height="10" rx="2" stroke="#8b5cf6" stroke-width="1.2" fill="#8b5cf615"/>
@@ -14386,10 +14389,10 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Modules 9·14</div>
           <div class="mod-desc">Optimisation, automatisation & virtualisation</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Checkpoint</span><span class="mod-tag">Bientôt disponible</span></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCPPractice(3)" style="border-color:rgba(139,92,246,.3)">
-          <div class="mod-num" style="color:#8b5cf6">// practice_exam</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCPPractice(3)" style="border-color:color-mix(in srgb, var(--sec-violet) 30%, transparent)">
+          <div class="mod-num" style="color:var(--sec-violet)">// practice_exam</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="6" y="6" width="40" height="40" rx="4" stroke="#8b5cf6" stroke-width="1.5" fill="#8b5cf610"/>
@@ -14400,11 +14403,11 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Practice Final Exam</div>
           <div class="mod-desc">ENSAv7 · Examen blanc final</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#8b5cf640;color:#8b5cf6">Examen blanc</span><span class="mod-tag">90 questions</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(139,92,246,.15)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA3_PRACTICE&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-violet) 25.098%, transparent);color:var(--sec-violet)">Examen blanc</span><span class="mod-tag">90 questions</span></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--sec-violet) 15%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA3_PRACTICE&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
         </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCPFinal(3)" style="border-color:rgba(239,68,68,.3)">
-          <div class="mod-num" style="color:#ef4444">// examen_final</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCcnaCPFinal(3)" style="border-color:color-mix(in srgb, var(--sec-rouge) 30%, transparent)">
+          <div class="mod-num" style="color:var(--sec-rouge)">// examen_final</div>
           <div class="mod-icon-wrap">
             <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
               <rect x="6" y="6" width="40" height="40" rx="4" stroke="#ef4444" stroke-width="1.5" fill="#ef444410"/>
@@ -14415,8 +14418,8 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           </div>
           <div class="mod-name">Examen final du cours</div>
           <div class="mod-desc">CCNA 3 · ENSAv7 · Toutes les questions</div>
-          <div class="mod-tags"><span class="mod-tag" style="border-color:#ef444440;color:#ef4444">Examen final</span><span class="mod-tag">120 questions</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(139,92,246,.15)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA3_FINAL&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div class="mod-tags"><span class="mod-tag" style="border-color:color-mix(in srgb, var(--sec-rouge) 25.098%, transparent);color:var(--sec-rouge)">Examen final</span><span class="mod-tag">120 questions</span></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--sec-violet) 15%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;CCNA3_FINAL&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
         </div>
       </div>
     </div>
