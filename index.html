@@ -12140,7 +12140,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         <option value="freelance">🚀 Freelance</option>
         <option value="certif">📜 Certifications &amp; diplômes</option>
       </select>
-      <button class="toolbox-reset" onclick="resetLinksFilters()">Réinitialiser</button>
+      <button class="toolbox-reset" onclick="resetLinksFilters()" data-raccourci="reinitialiser-filtres">Réinitialiser</button>
       <span class="toolbox-counter" id="links-counter">33 liens</span>
     </div>
 
@@ -12229,7 +12229,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         <option value="fr">🇫🇷 Francophone</option>
         <option value="intl">🌍 International</option>
       </select>
-      <button class="toolbox-reset" onclick="resetVeilleFilters()">Réinitialiser</button>
+      <button class="toolbox-reset" onclick="resetVeilleFilters()" data-raccourci="reinitialiser-filtres">Réinitialiser</button>
       <span class="toolbox-counter" id="veille-counter">21 sources</span>
     </div>
 
@@ -12273,7 +12273,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         <option value="fr">🇫🇷 Francophone</option>
         <option value="intl">🌍 International</option>
       </select>
-      <button class="toolbox-reset" onclick="resetApprentFilters()">Réinitialiser</button>
+      <button class="toolbox-reset" onclick="resetApprentFilters()" data-raccourci="reinitialiser-filtres">Réinitialiser</button>
       <span class="toolbox-counter" id="apprent-counter">16 sites</span>
     </div>
 
@@ -12329,7 +12329,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         <option value="compte">Compte requis</option>
         <option value="non">Payant</option>
       </select>
-      <button class="toolbox-reset" onclick="resetToolboxFilters()">Réinitialiser</button>
+      <button class="toolbox-reset" onclick="resetToolboxFilters()" data-raccourci="reinitialiser-filtres">Réinitialiser</button>
       <span class="toolbox-counter" id="toolbox-counter">147 outils</span>
     </div>
 
@@ -12524,7 +12524,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
       <select class="toolbox-select" id="glo-filter-cat" onchange="gloSetCat(this.value)">
         <option value="all">Tous les domaines</option>
       </select>
-      <button class="toolbox-reset" onclick="gloReset()">Réinitialiser</button>
+      <button class="toolbox-reset" onclick="gloReset()" data-raccourci="reinitialiser-filtres">Réinitialiser</button>
       <span class="glo-counter" id="glo-counter">1919 termes</span>
     </div>
 
@@ -12553,7 +12553,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         <select class="toolbox-select" id="doc-filtre-cat" onchange="docSetCat(this.value)">
           <option value="all">Toutes les catégories</option>
         </select>
-        <button class="toolbox-reset" onclick="docReset()">Réinitialiser</button>
+        <button class="toolbox-reset" onclick="docReset()" data-raccourci="reinitialiser-filtres">Réinitialiser</button>
         <span class="toolbox-counter" id="doc-compteur">0 document</span>
       </div>
 
@@ -12599,7 +12599,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         <option value="freemium">Freemium</option>
         <option value="saas">SaaS</option>
       </select>
-      <button class="toolbox-reset" onclick="resetSouvFilters()">Réinitialiser</button>
+      <button class="toolbox-reset" onclick="resetSouvFilters()" data-raccourci="reinitialiser-filtres">Réinitialiser</button>
       <span class="toolbox-counter" id="souv-counter">0 solutions</span>
     </div>
 
@@ -12873,7 +12873,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
     <div class="topo-topbar">
       <div class="topo-toolbar" id="topo-toolbar"></div>
       <div class="topo-topbar-right">
-        <button onclick="resetTopo()" class="topo-reset-btn">↺ Réinitialiser</button>
+        <button onclick="resetTopo()" class="topo-reset-btn" data-raccourci="reinitialiser">↺ Réinitialiser</button>
         <div class="topo-back" tabindex="0" role="link" onclick="openNetworkHome()">← Menu</div>
       </div>
     </div>
@@ -14071,7 +14071,7 @@ Note = (Débit_desc × 30%)<br>
               <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               Calculer le découpage
             </button>
-            <button class="btn-reset" id="resetBtn" type="button">Réinitialiser</button>
+            <button class="btn-reset" id="resetBtn" type="button" data-raccourci="reinitialiser">Réinitialiser</button>
           </div>
 
           <div class="err" id="err">
@@ -16814,7 +16814,7 @@ function renderCablingExercise(){
         <span class="lesson-nav-info">exercice_${String(cablingState.exIdx).padStart(2,'0')} / ${CABLING_EXERCISES.length - 1}</span>
       </div>
       <div class="footer-actions">
-        <button class="btn btn-outline" onclick="resetCabling()">↺ Réinitialiser</button>
+        <button class="btn btn-outline" onclick="resetCabling()" data-raccourci="reinitialiser">↺ Réinitialiser</button>
         <button class="btn btn-primary show" id="cabling-next-btn" onclick="${isLast ? 'goHome()' : 'gotoCablingEx(' + (cablingState.exIdx+1) + ')'}" ${!cablingDoneArr[cablingState.exIdx]?'disabled style="opacity:.3;pointer-events:none"':''}>${isLast?"Terminer l'atelier":'Exercice suivant →'}</button>
       </div>
     </div>
@@ -17836,7 +17836,7 @@ function renderLesson(showResume){
     <div class="card-footer">
       <div style="display:flex;align-items:center;gap:8px">
         <span class="footer-info">${done[curLesson] ? '✓ leçon validée' : 'Répondez pour valider et continuer'}</span>
-        ${l.type==='match' ? '<button class="btn btn-outline" style="font-size:12px;padding:5px 12px" onclick="resetMatch()">↺ Réinitialiser</button>' : ''}
+        ${l.type==='match' ? '<button class="btn btn-outline" style="font-size:12px;padding:5px 12px" onclick="resetMatch()" data-raccourci="reinitialiser">↺ Réinitialiser</button>' : ''}
       </div>
       <div class="footer-actions">
         <button class="btn btn-validate" id="btn-val" onclick="validate()">Valider</button>
@@ -18815,7 +18815,7 @@ function buildTopoToolbar(){
   });
   html+='</div>';
   // Reset
-  html+='<button onclick="resetTopo()" style="margin-left:auto;padding:5px 12px;background:transparent;border:1px solid var(--bord2);border-radius:4px;color:var(--txt3);font-size:.72rem;cursor:pointer;font-family:monospace;white-space:nowrap">↺ Réinitialiser</button>';
+  html+='<button onclick="resetTopo()" data-raccourci="reinitialiser" style="margin-left:auto;padding:5px 12px;background:transparent;border:1px solid var(--bord2);border-radius:4px;color:var(--txt3);font-size:.72rem;cursor:pointer;font-family:monospace;white-space:nowrap">↺ Réinitialiser</button>';
   tb.innerHTML=html;
 }
 
@@ -36417,7 +36417,7 @@ document.addEventListener('click', function(e){
 
 // ═══════════════════════════════════════════════════════════════
 // Raccourcis clavier étendus (activés par toggle)
-// Touches non-conflictuelles avec l'écriture : Entrée, Maj+flèches, F1/F2, Ctrl+Maj+R
+// Touches non-conflictuelles avec l'écriture : Entrée, Maj+flèches, F1, Ctrl+Maj+R
 // ═══════════════════════════════════════════════════════════════
 function applyShortcuts(on){
   document.body.classList.toggle('shortcuts-active', on);
@@ -36462,13 +36462,14 @@ document.addEventListener('keydown', function(e){
   
   // Entrée : Valider (uniquement hors des champs de saisie)
   if(e.key === 'Enter' && !isInInput){
-    const btnVal = document.getElementById('btn-val');
-    if(btnVal && btnVal.classList.contains('show') && !btnVal.disabled){
+    // Seulement si le bouton appartient à l'écran affiché
+    const btnVal = raccourciCible('#btn-val.show');
+    if(btnVal){
       e.preventDefault();
       btnVal.click(); return;
     }
-    const ccnaBtnVal = document.getElementById('ccna-btn-validate');
-    if(ccnaBtnVal && !ccnaBtnVal.disabled){
+    const ccnaBtnVal = raccourciCible('#ccna-btn-validate');
+    if(ccnaBtnVal){
       e.preventDefault();
       ccnaBtnVal.click(); return;
     }
@@ -36482,36 +36483,30 @@ document.addEventListener('keydown', function(e){
     return;
   }
   
-  // F2 : Révéler solution
-  if(e.key === 'F2'){
-    e.preventDefault();
-    const revealBtns = document.querySelectorAll('button, [role="button"]');
-    for(const b of revealBtns){
-      const txt = (b.textContent || '').toLowerCase();
-      if((txt.includes('solution') || txt.includes('révéler') || txt.includes('reveal')) && !b.disabled){
-        const rect = b.getBoundingClientRect();
-        if(rect.width > 0 && rect.height > 0){ b.click(); return; }
-      }
-    }
-    return;
-  }
-  
-  // Ctrl+Maj+R : Réinitialiser (Ctrl+R seul recharge la page, on rajoute Maj)
+  // Ctrl+Maj+R : Réinitialiser (Ctrl+R seul recharge la page, on rajoute Maj).
+  // Cibles marquées data-raccourci="reinitialiser" (exercice) ou
+  // "reinitialiser-filtres", dans l'écran affiché uniquement : jamais les
+  // boutons qui effacent la progression d'un module.
   if(e.ctrlKey && e.shiftKey && (e.key === 'r' || e.key === 'R')){
     e.preventDefault();
-    const resetBtns = document.querySelectorAll('button, [role="button"]');
-    for(const b of resetBtns){
-      const txt = (b.textContent || '').toLowerCase();
-      if((txt.includes('réinitialiser') || txt.includes('reinitialiser') || txt.includes('reset')) && !b.disabled){
-        const rect = b.getBoundingClientRect();
-        if(rect.width > 0 && rect.height > 0){
-          if(confirm('Réinitialiser l\'exercice courant ?')) b.click();
-          return;
-        }
-      }
-    }
+    const b = raccourciCible('[data-raccourci^="reinitialiser"]');
+    if(!b) return;
+    const filtres = b.getAttribute('data-raccourci') === 'reinitialiser-filtres';
+    if(confirm(filtres ? 'Réinitialiser les filtres ?' : 'Réinitialiser l\'exercice courant ?')) b.click();
   }
 });
+
+// Premier élément visible et actif de l'écran affiché qui répond au sélecteur.
+function raccourciCible(sel){
+  const scr = document.querySelector('.screen.active');
+  if(!scr) return null;
+  for(const b of scr.querySelectorAll(sel)){
+    if(b.disabled) continue;
+    const r = b.getBoundingClientRect();
+    if(r.width > 0 && r.height > 0) return b;
+  }
+  return null;
+}
 
 
 
@@ -40361,8 +40356,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <table>
     <tr><td><kbd>Maj</kbd>+<kbd>◄</kbd> <kbd>Maj</kbd>+<kbd>►</kbd></td><td>Question précédente / suivante</td></tr>
     <tr><td><kbd>Entrée</kbd></td><td>Valider la réponse</td></tr>
-    <tr><td><kbd>F2</kbd></td><td>Révéler la solution</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>R</kbd></td><td>Réinitialiser l'exercice</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>R</kbd></td><td>Réinitialiser l'exercice ou les filtres</td></tr>
     <tr><td><kbd>Boutons souris latéraux</kbd></td><td>Navigation</td></tr>
     <tr><td><kbd>F1</kbd></td><td>Afficher cette aide</td></tr>
     <tr><td><kbd>Échap</kbd></td><td>Fermer</td></tr>
@@ -40375,8 +40369,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <span class="sc-item"><kbd>Maj</kbd>+<kbd>◄</kbd><span class="sc-label">Précédent</span></span>
   <span class="sc-sep"></span>
   <span class="sc-item"><kbd>Maj</kbd>+<kbd>►</kbd><span class="sc-label">Suivant</span></span>
-  <span class="sc-sep"></span>
-  <span class="sc-item"><kbd>F2</kbd><span class="sc-label">Solution</span></span>
   <span class="sc-sep"></span>
   <span class="sc-item"><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>R</kbd><span class="sc-label">Reset</span></span>
   <span class="sc-sep"></span>
