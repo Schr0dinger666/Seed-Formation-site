@@ -3227,11 +3227,11 @@ body.high-contrast #subjects-dropdown .subjects-item.locked:hover {
 #shortcuts-help-modal td:first-child { text-align: right; padding-right: 14px; }
 #shortcuts-help-modal kbd {
   display: inline-block; padding: 3px 8px; font-family: monospace; font-size: 12px;
-  background: rgba(0,229,255,.10); border: 1px solid rgba(0,229,255,.40);
+  background: color-mix(in srgb, var(--cyan) 10%, transparent); border: 1px solid color-mix(in srgb, var(--cyan) 40%, transparent);
   border-radius: 4px; color: var(--cyan); margin: 0 2px;
 }
 body.theme-light #shortcuts-help-modal kbd {
-  background: rgba(124,104,73,.10); border-color: rgba(124,104,73,.40); color: #7c6849;
+  background: color-mix(in srgb, var(--cyan) 10%, transparent); border-color: color-mix(in srgb, var(--cyan) 40%, transparent); color: var(--cyan);
 }
 #shortcuts-help-backdrop {
   position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 9999;
@@ -3245,6 +3245,9 @@ body.theme-light #shortcuts-help-modal kbd {
 }
 
 /* ── Barre horizontale des raccourcis clavier (en bas de l'écran) ── */
+/* Couleurs : variables du thème ; transparences par color-mix(). Restent
+   écrits en dur les noirs neutres des ombres et du voile, et le jaune du
+   contraste élevé, comme dans themes/contraste.css. */
 #shortcuts-panel {
   position: fixed !important;
   top: 68px !important; /* nav (56px) + 12px marge */
@@ -3255,8 +3258,8 @@ body.theme-light #shortcuts-help-modal kbd {
   height: 38px !important;
   width: auto !important;
   max-width: calc(100vw - 40px) !important;
-  background: rgba(15,26,46,.96);
-  border: 1px solid rgba(0,229,255,.30);
+  background: color-mix(in srgb, var(--surf) 96%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cyan) 30%, transparent);
   border-radius: 999px !important;
   backdrop-filter: blur(8px);
   z-index: 95 !important; /* sous la nav (100) et le fil d'Ariane (99), donc sous leurs menus
@@ -3303,8 +3306,8 @@ body.shortcuts-active #shortcuts-panel { display: flex; }
   padding: 2px 7px;
   font-family: monospace;
   font-size: 10.5px;
-  background: rgba(0,229,255,.14);
-  border: 1px solid rgba(0,229,255,.40);
+  background: color-mix(in srgb, var(--cyan) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cyan) 40%, transparent);
   border-radius: 3px;
   color: var(--cyan);
   min-width: 14px;
@@ -3324,25 +3327,25 @@ body.shortcuts-active #shortcuts-panel { display: flex; }
 #shortcuts-panel .sc-sep::before {
   content: '/';
 }
-body.theme-light #shortcuts-panel .sc-sep { color: #9a3412; }
+body.theme-light #shortcuts-panel .sc-sep { color: var(--amber); }
 body.high-contrast #shortcuts-panel .sc-sep { color: #ffff00 !important; opacity: 1 !important; }
 
 /* Mode clair */
 body.theme-light #shortcuts-panel {
-  background: rgba(246,239,217,.96);
-  border: 1px solid rgba(154,52,18,.35);
-  color: #3d3524;
-  box-shadow: 0 4px 16px rgba(45,38,24,.15);
+  background: color-mix(in srgb, var(--surf) 96%, transparent);
+  border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+  color: var(--txt);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--txt) 15%, transparent);
 }
-body.theme-light #shortcuts-panel .sc-title { color: #9a3412; }
-body.theme-light #shortcuts-panel .sc-label { color: #5a4f38; }
+body.theme-light #shortcuts-panel .sc-title { color: var(--amber); }
+body.theme-light #shortcuts-panel .sc-label { color: var(--txt2); }
 body.theme-light #shortcuts-panel kbd {
-  background: rgba(154,52,18,.10);
-  border-color: rgba(154,52,18,.40);
-  color: #9a3412;
+  background: color-mix(in srgb, var(--amber) 10%, transparent);
+  border-color: color-mix(in srgb, var(--amber) 40%, transparent);
+  color: var(--amber);
 }
 body.theme-light #shortcuts-panel .sc-sep {
-  background: rgba(45,38,24,.15);
+  background: color-mix(in srgb, var(--txt) 15%, transparent);
 }
 
 
