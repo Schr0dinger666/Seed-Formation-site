@@ -39,6 +39,18 @@
   --red-bg:    rgba(255,82,82,.08);
   --red-bord:  rgba(255,82,82,.3);
   --amber:     #ffab40;
+  /* Couleurs de section (séparateurs, badges, cartes de catégorie des
+     écrans). Utilisées dans les attributs style des écrans, transparences
+     par color-mix(in srgb, var(--sec-x) N%, transparent). */
+  --sec-turquoise:     #06b6d4;
+  --sec-orange:        #f97316;
+  --sec-violet:        #8b5cf6;
+  --sec-rouge:         #ef4444;
+  --sec-ciel:          #38bdf8;
+  --sec-emeraude:      #34d399;
+  --sec-mauve:         #c084fc;
+  --sec-orange-clair:  #fb923c;
+  --sec-bleu:          #3b82f6;
   --warn:      #ffab40;
   --r: 8px;
   --font-body: 'Calibri', 'Carlito', 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -7281,6 +7293,14 @@ body.theme-light {
   --red-bg:    rgba(146,36,24,.10);
   --red-bord:  rgba(146,36,24,.35);
   --amber:     #9a3412;
+  /* Couleurs de section : valeurs que leur appliquaient les règles
+     [style*="…"] des passes suivantes */
+  --sec-turquoise:     #7c6849;
+  --sec-orange:        #9a3412;
+  --sec-violet:        #7c6849;
+  --sec-rouge:         #922418;
+  --sec-ciel:          #7c6849;
+  --sec-orange-clair:  #9a3412;
   --warn:      #b45309;
   /* alias */
   --surf1: var(--surf);
@@ -7319,7 +7339,7 @@ body.theme-light .mod-icon-wrap svg text[fill*="0,229,255"] { fill: #7c6849 !imp
 body.theme-light .mod-icon-wrap svg rect[fill*="255,140,66"] { fill: rgba(154,52,18,.10) !important; }
 body.theme-light .mod-icon-wrap svg rect[stroke*="255,140,66"] { stroke: #9a3412 !important; }
 body.theme-light .mod-icon-wrap svg text[fill*="255,140,66"] { fill: #9a3412 !important; }
-body.theme-light .mod-num { color: #7c6849 !important; }
+body.theme-light .mod-num:not([style]) { color: #7c6849 !important; }
 
 /* Sections carte leçon */
 body.theme-light .lesson-card { background: #ede4cf !important; border: 1px solid #b8ac91 !important; box-shadow: 0 2px 12px rgba(45,38,24,.10) !important; }
@@ -7999,7 +8019,7 @@ body.theme-light .neon-divider-label {
 }
 
 /* mod-num "// module_XX" en mocha */
-body.theme-light .mod-num { color: #7c6849 !important; }
+body.theme-light .mod-num:not([style]) { color: #7c6849 !important; }
 body.theme-light .side-num, body.theme-light .side-mod-num { color: #7c6849 !important; }
 
 /* Tags dans les cartes SVG (IPv4, IPv6, VLAN, ARP, MAC, /24) · mocha subtil */
@@ -13050,9 +13070,9 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
   <div class="home-wrap">
 
     <div class="neon-divider">
-      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,#06b6d4)"></div>
-      <span class="neon-divider-label" style="color:#06b6d4;border-color:#06b6d440;background:rgba(6,182,212,.06);box-shadow:0 0 12px rgba(6,182,212,.15)">✦ MODULES THÉORIQUES ✦</span>
-      <div class="neon-divider-right" style="background:linear-gradient(90deg,#06b6d4,transparent)"></div>
+      <div class="neon-divider-left" style="background:linear-gradient(90deg,transparent,var(--sec-turquoise))"></div>
+      <span class="neon-divider-label" style="color:var(--sec-turquoise);border-color:color-mix(in srgb, var(--sec-turquoise) 25.098%, transparent);background:color-mix(in srgb, var(--sec-turquoise) 6%, transparent);box-shadow:0 0 12px color-mix(in srgb, var(--sec-turquoise) 15%, transparent)">✦ MODULES THÉORIQUES ✦</span>
+      <div class="neon-divider-right" style="background:linear-gradient(90deg,var(--sec-turquoise),transparent)"></div>
     </div>
         <div class="home-section">
       <div class="modules-grid">
@@ -13071,7 +13091,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         <div class="mod-desc">Définitions, équipements, supports physiques et topologies réseau.</div>
         <div class="mod-tags"><span class="mod-tag">20 leçons</span><span class="mod-tag">~60 min</span></div>
         
-        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06)"><button onclick="event.stopPropagation();resetModuleUI(&quot;m1&quot;)" class="btn-reset-orange">Réinitialiser</button></div><div class="mod-bar"><div class="mod-bar-fill" id="m1-bar" style="width:0%"></div></div>
+        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--txt) 6%, transparent)"><button onclick="event.stopPropagation();resetModuleUI(&quot;m1&quot;)" class="btn-reset-orange">Réinitialiser</button></div><div class="mod-bar"><div class="mod-bar-fill" id="m1-bar" style="width:0%"></div></div>
       </div>
         <div class="module-card" tabindex="0" role="button" onclick="openModule(2)" style="border-color:color-mix(in srgb, var(--cyan) 20%, transparent)">
         <div class="mod-num">// module_02</div>
@@ -13085,7 +13105,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         <div class="mod-desc">Explorer les 7 couches du modèle OSI et les protocoles associés.</div>
         <div class="mod-tags"><span class="mod-tag">20 leçons</span><span class="mod-tag">~60 min</span></div>
         
-        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06)"><button onclick="event.stopPropagation();resetModuleUI(&quot;osi&quot;)" class="btn-reset-orange">Réinitialiser</button></div><div class="mod-bar"><div class="mod-bar-fill" id="osi-bar" style="width:0%"></div></div>
+        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--txt) 6%, transparent)"><button onclick="event.stopPropagation();resetModuleUI(&quot;osi&quot;)" class="btn-reset-orange">Réinitialiser</button></div><div class="mod-bar"><div class="mod-bar-fill" id="osi-bar" style="width:0%"></div></div>
       </div>
         <div class="module-card" tabindex="0" role="button" onclick="openModule(3)" style="border-color:color-mix(in srgb, var(--cyan) 20%, transparent)">
         <div class="mod-num">// module_03</div>
@@ -13097,7 +13117,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         <div class="mod-desc">Écriture, masques, classes, CIDR et calculs (adresse réseau, broadcast, hôtes).</div>
         <div class="mod-tags"><span class="mod-tag">32 leçons</span><span class="mod-tag">~90 min</span></div>
         <div class="mod-bar"><div class="mod-bar-fill" id="ipv4-bar" style="width:0%"></div></div>
-        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06)"><button onclick="event.stopPropagation();resetModuleUI(&quot;ipv4&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--txt) 6%, transparent)"><button onclick="event.stopPropagation();resetModuleUI(&quot;ipv4&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
       </div>
         <div class="module-card" tabindex="0" role="button" onclick="openModule(4)" style="border-color:color-mix(in srgb, var(--cyan) 20%, transparent)">
         <div class="mod-num">// module_04</div>
@@ -13109,7 +13129,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         <div class="mod-desc">Écriture hexadécimale, simplification, types d'adresses, préfixe, SLAAC et transition.</div>
         <div class="mod-tags"><span class="mod-tag">32 leçons</span><span class="mod-tag">~90 min</span></div>
         <div class="mod-bar"><div class="mod-bar-fill" id="ipv6-bar" style="width:0%"></div></div>
-        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06)"><button onclick="event.stopPropagation();resetModuleUI(&quot;ipv6&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--txt) 6%, transparent)"><button onclick="event.stopPropagation();resetModuleUI(&quot;ipv6&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
       </div>
         <div class="module-card" tabindex="0" role="button" onclick="openVlanExos()" style="border-color:color-mix(in srgb, var(--cyan) 20%, transparent)">
           <div class="mod-num">// module_05</div>
@@ -13120,7 +13140,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           <div class="mod-name">Les VLAN</div>
           <div class="mod-desc">Réseaux locaux virtuels : concepts, topologies, configuration, dépannage. 20 exercices d'application.</div>
           <div class="mod-tags"><span class="mod-tag">20 questions</span><span class="mod-tag">Exercices</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;VLAN_EXOS&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--txt) 6%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;VLAN_EXOS&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
           <div class="mod-bar"><div class="mod-bar-fill" id="vlan-exos-bar" style="width:0%"></div></div>
         </div>
         <div class="module-card" tabindex="0" role="button" onclick="openArpMacExos()" style="border-color:color-mix(in srgb, var(--cyan) 20%, transparent)">
@@ -13134,7 +13154,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           <div class="mod-name">Tables ARP & MAC</div>
           <div class="mod-desc">Table CAM des switches, protocole ARP, cache local et dépannage. 20 exercices d'application.</div>
           <div class="mod-tags"><span class="mod-tag">20 questions</span><span class="mod-tag">Exercices</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;ARP_MAC_EXOS&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--txt) 6%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;ARP_MAC_EXOS&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
           <div class="mod-bar"><div class="mod-bar-fill" id="arp-mac-exos-bar" style="width:0%"></div></div>
         </div>
         <div class="module-card" tabindex="0" role="button" onclick="openVlsmFlsmExos()" style="border-color:color-mix(in srgb, var(--cyan) 20%, transparent)">
@@ -13151,7 +13171,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
           <div class="mod-name">VLSM / FLSM</div>
           <div class="mod-desc">Exercices de découpage en sous-réseaux à saisie libre. 10 FLSM + 10 VLSM avec calculs de réseau, masque, plage utilisable et broadcast.</div>
           <div class="mod-tags"><span class="mod-tag">20 exercices</span><span class="mod-tag">Saisie libre</span></div>
-          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;VLSM_FLSM_EXOS&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--txt) 6%, transparent)"><button onclick="event.stopPropagation();ccnaResetBankUI(&quot;VLSM_FLSM_EXOS&quot;)" class="btn-reset-orange">Réinitialiser</button></div>
           <div class="mod-bar"><div class="mod-bar-fill" id="vlsm-flsm-exos-bar" style="width:0%"></div></div>
         </div>
       </div>
@@ -13164,8 +13184,8 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
     </div>
         <div class="home-section">
       <div class="modules-grid">
-        <div class="module-card" tabindex="0" role="button" onclick="openSandbox()" style="border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.03)">
-        <div class="mod-num" style="color:#f97316">// bac_à_sable</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openSandbox()" style="border-color:color-mix(in srgb, var(--sec-orange) 40%, transparent);background:color-mix(in srgb, var(--sec-orange) 3%, transparent)">
+        <div class="mod-num" style="color:var(--sec-orange)">// bac_à_sable</div>
         <div class="mod-icon-wrap"><svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
           <rect x="4" y="14" width="44" height="28" rx="4" stroke="#f97316" stroke-width="1.5"/>
           <circle cx="14" cy="28" r="5" stroke="#f97316" stroke-width="1.5"/>
@@ -13180,8 +13200,8 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         <div class="mod-desc">Construisez librement votre topologie réseau sans contrainte d'exercice.</div>
         <div class="mod-tags"><span class="mod-tag">Libre</span><span class="mod-tag">Tous équipements</span></div>
       </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openCablingModule()" style="border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.03)">
-        <div class="mod-num" style="color:#f97316">// module_pratique</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openCablingModule()" style="border-color:color-mix(in srgb, var(--sec-orange) 40%, transparent);background:color-mix(in srgb, var(--sec-orange) 3%, transparent)">
+        <div class="mod-num" style="color:var(--sec-orange)">// module_pratique</div>
         <div class="mod-icon-wrap"><svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
           <rect x="6" y="18" width="14" height="14" rx="2" fill="rgba(255,171,64,.12)" stroke="rgba(255,171,64,.5)" stroke-width="1.2"/>
           <rect x="32" y="18" width="14" height="14" rx="2" fill="rgba(0,229,255,.12)" stroke="rgba(0,229,255,.5)" stroke-width="1.2"/>
@@ -13191,10 +13211,10 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         <div class="mod-desc">Reliez les équipements avec le bon câble selon le contexte.</div>
         <div class="mod-tags"><span class="mod-tag">8 exercices</span><span class="mod-tag">~30 min</span></div>
         
-        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06)"><button onclick="event.stopPropagation();resetModuleUI(&quot;cabling&quot;)" class="btn-reset-orange">Réinitialiser</button></div><div class="mod-bar"><div class="mod-bar-fill" id="mp-bar" style="width:0%"></div></div>
+        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--txt) 6%, transparent)"><button onclick="event.stopPropagation();resetModuleUI(&quot;cabling&quot;)" class="btn-reset-orange">Réinitialiser</button></div><div class="mod-bar"><div class="mod-bar-fill" id="mp-bar" style="width:0%"></div></div>
       </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openVlsmWorkshop()" style="border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.03)">
-        <div class="mod-num" style="color:#f97316">// atelier_vlsm</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openVlsmWorkshop()" style="border-color:color-mix(in srgb, var(--sec-orange) 40%, transparent);background:color-mix(in srgb, var(--sec-orange) 3%, transparent)">
+        <div class="mod-num" style="color:var(--sec-orange)">// atelier_vlsm</div>
         <div class="mod-icon-wrap"><svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
           <rect x="6" y="8" width="40" height="8" rx="1.5" stroke="#f97316" stroke-width="1.5" fill="rgba(249,115,22,.08)"/>
           <rect x="6" y="22" width="22" height="8" rx="1.5" stroke="#8b5cf6" stroke-width="1.5" fill="rgba(139,92,246,.10)"/>
@@ -13211,11 +13231,11 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         <div class="mod-name">Découpage VLSM</div>
         <div class="mod-desc">20 exercices de découpage variable : réseau parent, 3 besoins mélangés, dimensionnement complet des sous-réseaux.</div>
         <div class="mod-tags"><span class="mod-tag">20 exercices</span><span class="mod-tag">Saisie complète</span></div>
-        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06)"><button onclick="event.stopPropagation();resetVlsmWorkshop()" class="btn-reset-orange">Réinitialiser</button></div>
+        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--txt) 6%, transparent)"><button onclick="event.stopPropagation();resetVlsmWorkshop()" class="btn-reset-orange">Réinitialiser</button></div>
         <div class="mod-bar"><div class="mod-bar-fill" id="vlsm-workshop-bar" style="width:0%"></div></div>
       </div>
-        <div class="module-card" tabindex="0" role="button" onclick="openAddressingWorkshop()" style="border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.03)">
-        <div class="mod-num" style="color:#f97316">// atelier_adressage</div>
+        <div class="module-card" tabindex="0" role="button" onclick="openAddressingWorkshop()" style="border-color:color-mix(in srgb, var(--sec-orange) 40%, transparent);background:color-mix(in srgb, var(--sec-orange) 3%, transparent)">
+        <div class="mod-num" style="color:var(--sec-orange)">// atelier_adressage</div>
         <div class="mod-icon-wrap"><svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none">
           <rect x="20" y="6" width="12" height="10" rx="1.5" stroke="#00e5ff" stroke-width="1.5" fill="rgba(0,229,255,.10)"/>
           <rect x="16" y="22" width="20" height="6" rx="1" stroke="#8b5cf6" stroke-width="1.5" fill="rgba(139,92,246,.10)"/>
@@ -13230,7 +13250,7 @@ body.high-contrast .doc-grille { gap: 1.4rem; }
         <div class="mod-name">Adressage IPv4</div>
         <div class="mod-desc">40 exercices de placement d'adresses IP sur schémas réseau : PC, serveurs, routeurs, switches avec contraintes réalistes.</div>
         <div class="mod-tags"><span class="mod-tag">40 exercices</span><span class="mod-tag">Schéma interactif</span><span class="mod-tag">4 paliers</span></div>
-        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06)"><button onclick="event.stopPropagation();resetAddressingWorkshop()" class="btn-reset-orange">Réinitialiser</button></div>
+        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb, var(--txt) 6%, transparent)"><button onclick="event.stopPropagation();resetAddressingWorkshop()" class="btn-reset-orange">Réinitialiser</button></div>
         <div class="mod-bar"><div class="mod-bar-fill" id="addr-workshop-bar" style="width:0%"></div></div>
       </div>
       </div>
