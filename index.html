@@ -6690,12 +6690,19 @@ body.high-contrast .site-footer {
 body.high-contrast .footer-col-title { color: #ffff00 !important; }
 body.high-contrast .footer-links a { color: #ffffff !important; text-decoration: underline !important; }
 body.high-contrast .footer-links a:hover { color: #ffff00 !important; }
-/* Liens du pied de page : pas de boîte. La règle générale
-   body.high-contrast [onclick] leur dessine un cadre de 2px ; le sélecteur
-   par ID passe devant (voir CLAUDE.md, spécificité du contraste élevé). */
+/* Liens du pied de page : le cadre de 2px posé par la règle générale
+   body.high-contrast [onclick] est gardé, avec l'espacement du bouton
+   Accueil du header pour ne pas coller au texte. Sélecteur par ID pour
+   passer devant cette règle (voir CLAUDE.md, spécificité du contraste
+   élevé). Dans les colonnes, la marge négative garde le texte aligné sur
+   le titre de la colonne : c'est le cadre qui déborde. */
 body.high-contrast #site-footer a {
-  border: none !important;
-  border-radius: 0 !important;
+  border: 2px solid #ffffff !important;
+  border-radius: 4px !important;
+  padding: 6px 14px !important;
+}
+body.high-contrast #site-footer .footer-links a {
+  margin-left: -16px !important;
 }
 body.high-contrast .footer-bottom { border-top-color: #ffffff !important; }
 
