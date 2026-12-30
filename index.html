@@ -35948,19 +35948,8 @@ function applyTheme(theme){
   });
   try { localStorage.setItem('netlearn-theme', theme); } catch(e){}
 
-  // Contraste élevé : forcer 80% de luminosité pour éviter la brûlure des yeux
-  if(theme === 'contrast'){
-    if(typeof applyBrightness === 'function') applyBrightness(80);
-    const slider = document.getElementById('lum-slider');
-    if(slider) slider.value = 80;
-    const val = document.getElementById('lum-value');
-    if(val) val.textContent = '80 %';
-  } else if(typeof applyBrightness === 'function'){
-    // Réappliquer la brightness courante avec le nouveau contexte de thème
-    // (en mode clair, le maintien à 100 % en mode auto se fait dans applyBrightness)
-    const currentBrightness = parseInt(document.body.dataset.brightness || '100', 10);
-    applyBrightness(currentBrightness);
-  }
+  // Luminosité propre au mode : automatique, ou valeur manuelle mémorisée
+  if(typeof refreshBrightness === 'function') refreshBrightness();
 }
 function cycleTheme(){
   const current = document.body.classList.contains('high-contrast') ? 'contrast'
@@ -35991,8 +35980,46 @@ function loadTheme(){
 
 // ═══════════════════════════════════════════════════════════════
 // Luminosité · auto par défaut, ou manuelle
+// Le choix auto/manuel est commun ; la valeur manuelle est mémorisée par
+// mode d'affichage (netlearn-lum-value-dark / -light / -contrast).
 // ═══════════════════════════════════════════════════════════════
 let lumAutoTimer = null;
+const LUM_MIN = 50, LUM_MAX = 100;
+
+function currentThemeKey(){
+  if(document.body.classList.contains('high-contrast')) return 'contrast';
+  if(document.body.classList.contains('theme-light')) return 'light';
+  return 'dark';
+}
+
+// Automatique : courbe horaire en sombre ; 100 % en clair (l'assombrir le soir
+// rendrait le fond crème grisâtre) ; 80 % fixe en contraste élevé (évite
+// l'éblouissement du blanc pur sur noir).
+function autoBrightnessFor(theme){
+  if(theme === 'light') return 100;
+  if(theme === 'contrast') return 80;
+  return computeAutoBrightness();
+}
+
+// Valeur manuelle du mode : clé propre au mode, sinon ancienne valeur commune
+// (netlearn-lum-value), sinon 80 % en contraste et 100 % ailleurs.
+// Valeur lue non fiable : entier dans les bornes du curseur.
+function storedManualBrightness(theme){
+  let v = null;
+  try {
+    v = localStorage.getItem('netlearn-lum-value-' + theme);
+    if(v === null && theme !== 'contrast') v = localStorage.getItem('netlearn-lum-value');
+  } catch(e){}
+  const n = parseInt(v, 10);
+  if(Number.isFinite(n) && n >= LUM_MIN && n <= LUM_MAX) return n;
+  return theme === 'contrast' ? 80 : 100;
+}
+
+function refreshBrightness(){
+  const auto = document.getElementById('cb-lum-auto');
+  const theme = currentThemeKey();
+  applyBrightness(auto && auto.checked ? autoBrightnessFor(theme) : storedManualBrightness(theme));
+}
 
 function computeAutoBrightness(){
   const now = new Date();
@@ -36007,10 +36034,7 @@ function computeAutoBrightness(){
 
 function applyBrightness(pct){
   document.body.classList.add('lum-filter');
-  // En mode clair, la luminosité AUTOMATIQUE reste à 100 % (l'assombrir le soir
-  // rendrait le fond crème grisâtre). Le réglage manuel, lui, s'applique.
-  const auto = document.getElementById('cb-lum-auto');
-  if(document.body.classList.contains('theme-light') && pct < 100 && auto && auto.checked) pct = 100;
+  pct = Math.min(LUM_MAX, Math.max(LUM_MIN, parseInt(pct, 10) || 100));
   document.body.dataset.brightness = pct;
   updateBodyFilter();
   const val = document.getElementById('lum-value');
@@ -36052,7 +36076,8 @@ function applyLumManual(pct){
     document.getElementById('lum-slider-row').classList.remove('disabled');
   }
   applyBrightness(pct);
-  try { localStorage.setItem('netlearn-lum-mode', 'manual'); localStorage.setItem('netlearn-lum-value', pct); } catch(e){}
+  pct = document.body.dataset.brightness;
+  try { localStorage.setItem('netlearn-lum-mode', 'manual'); localStorage.setItem('netlearn-lum-value-' + currentThemeKey(), pct); } catch(e){}
 }
 
 function toggleLumAuto(){
@@ -36060,32 +36085,27 @@ function toggleLumAuto(){
   const row = document.getElementById('lum-slider-row');
   if(auto.checked){
     row.classList.add('disabled');
-    applyBrightness(computeAutoBrightness());
+    refreshBrightness();
     if(lumAutoTimer) clearInterval(lumAutoTimer);
-    lumAutoTimer = setInterval(() => applyBrightness(computeAutoBrightness()), 5 * 60 * 1000);
+    lumAutoTimer = setInterval(refreshBrightness, 5 * 60 * 1000);
     try { localStorage.setItem('netlearn-lum-mode', 'auto'); } catch(e){}
   } else {
     row.classList.remove('disabled');
     if(lumAutoTimer){ clearInterval(lumAutoTimer); lumAutoTimer = null; }
     applyBrightness(100);
-    try { localStorage.setItem('netlearn-lum-mode', 'manual'); localStorage.setItem('netlearn-lum-value', 100); } catch(e){}
+    try { localStorage.setItem('netlearn-lum-mode', 'manual'); localStorage.setItem('netlearn-lum-value-' + currentThemeKey(), 100); } catch(e){}
   }
 }
 
 function loadLum(){
   // Par défaut : mode AUTO au premier chargement (si aucun choix mémorisé)
-  let mode = 'auto', val = 100;
+  let mode = 'auto';
   try {
-    const stored = localStorage.getItem('netlearn-lum-mode');
-    if(stored) mode = stored;
-    val = parseInt(localStorage.getItem('netlearn-lum-value') || '100');
+    if(localStorage.getItem('netlearn-lum-mode') === 'manual') mode = 'manual';
   } catch(e){}
-  if(mode === 'auto'){
-    const auto = document.getElementById('cb-lum-auto');
-    if(auto){ auto.checked = true; toggleLumAuto(); }
-  } else {
-    applyBrightness(val);
-  }
+  const auto = document.getElementById('cb-lum-auto');
+  if(mode === 'auto' && auto){ auto.checked = true; toggleLumAuto(); }
+  else refreshBrightness();
 }
 
 if(document.readyState === 'loading'){
