@@ -522,9 +522,9 @@ body.theme-light .nav-logo-light { display: block; }
   border: 1px solid var(--bord2); background: transparent; color: var(--txt2);
   white-space: nowrap;
 }
-.btn-nav:hover:not(:disabled) { border-color: rgba(0,229,255,.4); color: var(--cyan); }
+.btn-nav:hover:not(:disabled) { border-color: color-mix(in srgb, var(--cyan) 40%, transparent); color: var(--cyan); }
 .btn-nav:disabled { opacity: .3; cursor: not-allowed; }
-.btn-nav.locked { border-color: rgba(255,171,64,.3); color: var(--amber); opacity: .6; cursor: not-allowed; }
+.btn-nav.locked { border-color: color-mix(in srgb, var(--amber) 30%, transparent); color: var(--amber); opacity: .6; cursor: not-allowed; }
 
 /* Sidebar item verrouillé */
 .sidebar-item.locked { opacity: .4; cursor: not-allowed; }
@@ -1964,16 +1964,16 @@ body.theme-contrast .addr-explanation { background: #000 !important; border-left
 
 /* Boutons Précédente (orange) / Suivante (bleu cyan) */
 .btn-nav[onclick*="prev"] {
-  border-color: rgba(255,171,64,.35) !important; color: var(--amber) !important;
+  border-color: color-mix(in srgb, var(--amber) 35%, transparent) !important; color: var(--amber) !important;
 }
 .btn-nav[onclick*="prev"]:hover:not(:disabled) {
-  border-color: rgba(255,171,64,.65) !important; background: rgba(255,171,64,.08); color: var(--amber) !important;
+  border-color: color-mix(in srgb, var(--amber) 65%, transparent) !important; background: color-mix(in srgb, var(--amber) 8%, transparent); color: var(--amber) !important;
 }
 .btn-nav[onclick*="next"] {
-  border-color: rgba(0,229,255,.35) !important; color: var(--cyan) !important;
+  border-color: color-mix(in srgb, var(--cyan) 35%, transparent) !important; color: var(--cyan) !important;
 }
 .btn-nav[onclick*="next"]:hover:not(:disabled):not(.locked) {
-  border-color: rgba(0,229,255,.65) !important; background: rgba(0,229,255,.08); color: var(--cyan) !important;
+  border-color: color-mix(in srgb, var(--cyan) 65%, transparent) !important; background: color-mix(in srgb, var(--cyan) 8%, transparent); color: var(--cyan) !important;
 }
 /* État verrouillé : garde la teinte cyan mais assombri (moins d'opacité géré par .btn-nav.locked existant) */
 .btn-nav.locked { opacity: .5; }
@@ -3387,6 +3387,16 @@ body.theme-light #shortcuts-panel .sc-sep {
 #shortcuts-panel .sc-sep { height: 18px !important; align-self: center; }
 
 
+
+/* Place réservée à la barre dans les exercices et le bac à sable : sans elle, la barre couvre
+   « Retour » et « Précédente ». Barre : 38px, posée 12px sous la nav
+   (et le fil d'Ariane) ; on laisse 8px de marge sous elle. La barre
+   latérale collante se cale sous la barre au défilement. */
+body.shortcuts-active .module-layout { padding-top: 58px; }
+body.shortcuts-active .topo-fullwrap { padding-top: 58px; box-sizing: border-box; }
+body.shortcuts-active .sidebar { top: 114px; height: calc(100vh - 114px); }
+body.shortcuts-active.has-subnav .sidebar,
+body.shortcuts-active:has(.subnav.visible) .sidebar { top: 150px; height: calc(100vh - 150px); }
 
 /* Liste raccourcis dans le panel */
 .a11y-shortcuts-list {
