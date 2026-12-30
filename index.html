@@ -36417,7 +36417,7 @@ document.addEventListener('click', function(e){
 
 // ═══════════════════════════════════════════════════════════════
 // Raccourcis clavier étendus (activés par toggle)
-// Touches non-conflictuelles avec l'écriture : Entrée, Maj+flèches, F1, Ctrl+Maj+R
+// Touches non-conflictuelles avec l'écriture : Entrée, Maj+flèches, F1, F2
 // ═══════════════════════════════════════════════════════════════
 function applyShortcuts(on){
   document.body.classList.toggle('shortcuts-active', on);
@@ -36483,11 +36483,12 @@ document.addEventListener('keydown', function(e){
     return;
   }
   
-  // Ctrl+Maj+R : Réinitialiser (Ctrl+R seul recharge la page, on rajoute Maj).
+  // F2 : Réinitialiser. Ctrl+Maj+R, employé avant, est réservé par les
+  // navigateurs (rechargement forcé) et n'atteint jamais la page.
   // Cibles marquées data-raccourci="reinitialiser" (exercice) ou
   // "reinitialiser-filtres", dans l'écran affiché uniquement : jamais les
   // boutons qui effacent la progression d'un module.
-  if(e.ctrlKey && e.shiftKey && (e.key === 'r' || e.key === 'R')){
+  if(e.key === 'F2'){
     e.preventDefault();
     const b = raccourciCible('[data-raccourci^="reinitialiser"]');
     if(!b) return;
@@ -40356,7 +40357,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <table>
     <tr><td><kbd>Maj</kbd>+<kbd>◄</kbd> <kbd>Maj</kbd>+<kbd>►</kbd></td><td>Question précédente / suivante</td></tr>
     <tr><td><kbd>Entrée</kbd></td><td>Valider la réponse</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>R</kbd></td><td>Réinitialiser l'exercice ou les filtres</td></tr>
+    <tr><td><kbd>F2</kbd></td><td>Réinitialiser l'exercice ou les filtres</td></tr>
     <tr><td><kbd>Boutons souris latéraux</kbd></td><td>Navigation</td></tr>
     <tr><td><kbd>F1</kbd></td><td>Afficher cette aide</td></tr>
     <tr><td><kbd>Échap</kbd></td><td>Fermer</td></tr>
@@ -40370,7 +40371,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <span class="sc-sep"></span>
   <span class="sc-item"><kbd>Maj</kbd>+<kbd>►</kbd><span class="sc-label">Suivant</span></span>
   <span class="sc-sep"></span>
-  <span class="sc-item"><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>R</kbd><span class="sc-label">Reset</span></span>
+  <span class="sc-item"><kbd>F2</kbd><span class="sc-label">Réinitialiser</span></span>
   <span class="sc-sep"></span>
   <span class="sc-item"><kbd>F1</kbd><span class="sc-label">Aide</span></span>
 </div>
