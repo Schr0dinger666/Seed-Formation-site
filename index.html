@@ -1363,6 +1363,9 @@ body.theme-contrast .addr-explanation { background: #000 !important; border-left
 /* Corps */
 .topo-body{display:grid;grid-template-columns:1fr 200px;flex:1;min-height:0;overflow:hidden}
 .topo-canvas-wrap{overflow:auto;position:relative;background:var(--bg);background-image:radial-gradient(circle,#1a2e48 1px,transparent 1px);background-size:20px 20px}
+/* Contraste élevé : la règle générale efface tout fond ; la grille de
+   placement est rétablie par l'ID (seul sélecteur qui passe devant). */
+body.high-contrast #topo-canvas-wrap{background-image:radial-gradient(circle,rgba(255,255,255,.6) 1.2px,transparent 1.2px) !important;background-size:20px 20px !important}
 .topo-svg{position:absolute;top:0;left:0;pointer-events:none;z-index:20;overflow:visible}
 .topo-canvas{position:relative;min-width:3000px;min-height:2000px}
 .topo-drop-hint{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);color:var(--txt3);font-size:.8rem;font-family:monospace;text-align:center;pointer-events:none;line-height:2.2}
