@@ -527,6 +527,16 @@ body.theme-light .nav-logo-light { display: block; }
 }
 .resume-banner strong { color: var(--cyan); font-family: var(--font-mono); }
 
+
+/* Écran focalisé après une navigation au clavier (a11y/raccourcis.js) :
+   le focus sert de point de départ au Tab suivant, sans contour autour de
+   tout l'écran. Spécificité (0,4,1) : passe devant les règles
+   *:focus-visible des modes contraste, focus et dyspraxie (au plus 0,3,1). */
+body .screen[tabindex="-1"]:focus:focus-visible,
+body .screen[tabindex="-1"]:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
 /* ══════════════════════════════════════════════════
    LESSON CARDS
 ══════════════════════════════════════════════════ */
@@ -37560,6 +37570,24 @@ document.addEventListener('keydown', function(e){
   e.preventDefault();
   e.stopPropagation();
   t.click();
+}, true);
+
+// ═══════════════════════════════════════════════════════════════
+// Focus après un changement d'écran au clavier. Un clic venu du clavier
+// (Entrée ou Espace sur un bouton, un lien, une carte) porte detail === 0.
+// S'il a ouvert un autre écran, l'élément qui avait le focus vient d'être
+// masqué : le focus passe sur le nouvel écran, et le Tab suivant entre
+// directement dans son contenu au lieu de repartir du haut de la page.
+// ═══════════════════════════════════════════════════════════════
+document.addEventListener('click', function(e){
+  if(e.detail !== 0) return;
+  const avant = document.querySelector('.screen.active');
+  setTimeout(function(){
+    const apres = document.querySelector('.screen.active');
+    if(!apres || apres === avant) return;
+    if(!apres.hasAttribute('tabindex')) apres.setAttribute('tabindex', '-1');
+    apres.focus({ preventScroll: true });
+  }, 0);
 }, true);
 
 // ═══════════════════════════════════════════════════════════════
