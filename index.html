@@ -6543,23 +6543,10 @@ body.high-contrast .psu-res.psu-hi .psu-val { color: #ffff00 !important; }
 .footer-logo-mark {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
-  background: rgba(255,171,64,.12);
-  border: 1px solid rgba(255,171,64,.4);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 14px rgba(255,171,64,.2);
-  position: relative;
-}
-.footer-logo-mark::after {
-  content: '';
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--amber);
-  box-shadow: 0 0 8px var(--amber);
+  flex: none;
 }
 .footer-logo-name {
   font-size: 17px;
@@ -6688,11 +6675,6 @@ body.theme-light .site-footer {
   border-top-color: var(--bord);
   color: var(--txt2);
 }
-body.theme-light .footer-logo-mark {
-  background: rgba(154,52,18,.10);
-  border-color: rgba(154,52,18,.4);
-  box-shadow: 0 0 8px rgba(154,52,18,.15);
-}
 body.theme-light .footer-logo-name::first-letter,
 body.theme-light .footer-tagline strong,
 body.theme-light .footer-editor strong { color: var(--amber); }
@@ -6708,6 +6690,13 @@ body.high-contrast .site-footer {
 body.high-contrast .footer-col-title { color: #ffff00 !important; }
 body.high-contrast .footer-links a { color: #ffffff !important; text-decoration: underline !important; }
 body.high-contrast .footer-links a:hover { color: #ffff00 !important; }
+/* Liens du pied de page : pas de boîte. La règle générale
+   body.high-contrast [onclick] leur dessine un cadre de 2px ; le sélecteur
+   par ID passe devant (voir CLAUDE.md, spécificité du contraste élevé). */
+body.high-contrast #site-footer a {
+  border: none !important;
+  border-radius: 0 !important;
+}
 body.high-contrast .footer-bottom { border-top-color: #ffffff !important; }
 
 /* Responsive */
@@ -11450,6 +11439,25 @@ body.high-contrast #nav-logo-mark .nav-logo-dark,
 body.high-contrast #nav-logo-mark .nav-logo-light { display: none !important; }
 body.high-contrast #nav-logo-mark .nav-logo-hc    { display: block !important; }
 
+/* Pied de page : mêmes images, copiées depuis le header au chargement */
+#footer-logo-mark .nav-logo-img {
+  width: 32px !important;
+  height: 32px !important;
+  object-fit: contain;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+#footer-logo-mark .nav-logo-dark  { display: block; }
+#footer-logo-mark .nav-logo-light { display: none; }
+#footer-logo-mark .nav-logo-hc    { display: none; }
+body.theme-light #footer-logo-mark .nav-logo-dark  { display: none; }
+body.theme-light #footer-logo-mark .nav-logo-light { display: block; }
+body.high-contrast #footer-logo-mark .nav-logo-dark,
+body.high-contrast #footer-logo-mark .nav-logo-light { display: none !important; }
+body.high-contrast #footer-logo-mark .nav-logo-hc    { display: block !important; }
+
 /* ══════════════════════════════════════════════════
    TEXTE "SEED FORMATION" · accorde au logo de chaque mode
    Couleurs relevees sur le trait vif des PNG eux-memes,
@@ -15737,7 +15745,7 @@ Note = (Débit_desc × 30%)<br>
       <!-- Brand + tagline -->
       <div class="footer-brand">
         <div class="footer-logo">
-          <span class="footer-logo-mark"></span>
+          <span class="footer-logo-mark" id="footer-logo-mark" aria-hidden="true"></span>
           <span class="footer-logo-name" id="footer-brand-name">Seed Formation</span>
         </div>
         <p class="footer-tagline">Plateforme d'apprentissage IT &amp; cybersécurité, gratuite et interactive.</p>
@@ -20565,6 +20573,15 @@ loadProgress();
   document.querySelectorAll('#footer-brand-name, #footer-copyright-name').forEach(el => {
     if(el) el.textContent = SITE_NAME;
   });
+  // Logo du pied de page : copie des trois images du header (une par mode
+  // d'affichage), pour ne pas embarquer les PNG en double dans le fichier.
+  const navMark = document.getElementById('nav-logo-mark');
+  const footMark = document.getElementById('footer-logo-mark');
+  if(navMark && footMark){
+    navMark.querySelectorAll('.nav-logo-img').forEach(img => {
+      footMark.appendChild(img.cloneNode(false));
+    });
+  }
 })();
 
 function updateSubnav(domain, moduleName, parentName, parentOnClick){
