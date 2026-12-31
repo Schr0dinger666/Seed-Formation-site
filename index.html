@@ -10405,6 +10405,12 @@ html:has(#intro)::-webkit-scrollbar { display: none; }
   aspect-ratio: 190 / 237;
   height: min(592px, 62vh, 118vw);
   width: auto;
+  /* Centrage optique : la masse du tracé (crâne, cerveau) est à gauche,
+     le profil fin à droite ; centré au pixel, le logo paraît décalé vers
+     la gauche (masse à -14,5 px sur 1400 px). Décalage de 2 % de sa
+     largeur, à mi-chemin entre centre géométrique et centre de masse.
+     Propriété translate : n'interfère avec aucune animation transform. */
+  translate: 2% 0;
 }
 #intro-logo svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
